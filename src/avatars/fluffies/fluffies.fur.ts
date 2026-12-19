@@ -30,14 +30,14 @@ export const FLUFFIES_FUR_DENSITY_BOOST = 1.7;
 
 /** Plush shell look: many short shells, tight clumps, a soft rim. */
 export const FLUFFIES_PLUSH: Partial<ShellFurParams> = {
-  shells: 28,
+  shells: 32,
   strandDensity: 150,
   clumpScale: 13,
   clumping: 0.72,
-  taper: 0.3,
-  lean: 0.65,
-  wiggle: 0.008,
-  rootShade: 0.44,
+  taper: 0.45,
+  lean: 0.4,
+  wiggle: 0.004,
+  rootShade: 0.36,
   sheen: 0.18,
   rim: 0.22,
   mottle: 0.1,

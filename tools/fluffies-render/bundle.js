@@ -65156,14 +65156,14 @@ vec3 jellyW(vec3 w) {
   var FLUFFIES_FUR_LENGTH_BOOST = 1.1;
   var FLUFFIES_FUR_DENSITY_BOOST = 1.7;
   var FLUFFIES_PLUSH = {
-    shells: 28,
+    shells: 32,
     strandDensity: 150,
     clumpScale: 13,
     clumping: 0.72,
-    taper: 0.3,
-    lean: 0.65,
-    wiggle: 8e-3,
-    rootShade: 0.44,
+    taper: 0.45,
+    lean: 0.4,
+    wiggle: 4e-3,
+    rootShade: 0.36,
     sheen: 0.18,
     rim: 0.22,
     mottle: 0.1,
