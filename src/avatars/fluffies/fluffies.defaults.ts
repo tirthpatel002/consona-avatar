@@ -19,7 +19,7 @@ import { FLUFFIES_FAMILIES, FLUFFIES_FAMILY } from './fluffies.family.ts';
 export const FLUFFIES_EYES: ResolvedEyesOptions = {
   shape: 'sphere',
   spacing: 0.64,
-  size: 0.19,
+  size: 0.18,
   height: 0,
   depth: 0.45,
   lid: 0,

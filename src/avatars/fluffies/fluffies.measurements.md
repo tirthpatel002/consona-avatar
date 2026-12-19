@@ -52,3 +52,20 @@ So the pupil size is inside his range; the difference the eye still carries is t
 iris itself — his is a deeper, darker amber with a gradient toward the rim, ours is
 a flat bright amber. Colour, not size, is the remaining gap. The masks are noisy
 (the amber test also catches the catchlight and the blush), so treat these as ±10%.
+
+## Eye size against the head, measured on both frames
+
+Face width taken at the row through the eye centres (not the widest head row — on
+the calf that includes the horns, which deflates the ratio):
+
+| frame | face width at eye row | eye width | eye / face |
+|---|---|---|---|
+| ours (bear) | 351 px | 186 / 187 px | 0.53 / 0.53 |
+| his calf | 619 px | 307 / 307 px | 0.50 / 0.50 |
+
+So the eyes are within ~6% of his, not "half the head against a third" — the
+impression of oversized eyes comes from the iris being flat and bright and from
+there being no socket or lid, not from the diameter. Ours is set 5% smaller
+(0.19 → 0.18 of the anchor height) to land on his number. Muzzle: ours 361 px wide
+(0.96 of the face at the eye row), his 637 px (1.01) — the muzzle width is right;
+what differs is its shape and the nose on it, not its size.
