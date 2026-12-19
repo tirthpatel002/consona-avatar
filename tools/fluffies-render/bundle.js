@@ -54648,7 +54648,7 @@ attribute vec3 tubeVert;
       };
       CHUBBY_EGG = {
         headR: 0.5,
-        headW: 1.14,
+        headW: 1.2,
         headH: 1,
         headD: 0.98,
         headY: 0.62,
@@ -54680,7 +54680,7 @@ attribute vec3 tubeVert;
           name: "Bear",
           tagline: "Round ears, a soft snout, plush paws",
           palette: { fur: "#a4713f", belly: "#f0dcc0", accent: "#4a3423", accent2: "#d9b48f" },
-          body: P({}),
+          body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
           parts: { body: "chubby-egg", head: "round", ears: "round", horns: "none", crest: "none", eyes: "bead", nose: "snout", mouth: "smile", arms: "paws", feet: "paws", tail: "nub", belly: "belly" },
           markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
@@ -55602,7 +55602,7 @@ attribute vec3 tubeVert;
       init_fluffies_family();
       init_fluffies_parts();
       ARM_LAYOUTS = {
-        paws: { length: 0.3, rootRadius: 0.145, tipRadius: 0.13, dir: [1, -0.3, 0.16], y: 0.98, spread: 0.4 },
+        paws: { length: 0.26, rootRadius: 0.165, tipRadius: 0.155, dir: [1, -0.45, 0.14], y: 0.98, spread: 0.4 },
         forelegs: { length: 0.46, rootRadius: 0.125, tipRadius: 0.105, dir: [1, -0.42, 0.12], y: 0.95, spread: 0.42 },
         flippers: { length: 0.4, rootRadius: 0.135, tipRadius: 0.06, dir: [1, -0.1, 0.06], y: 1.02, spread: 0.38 },
         wings: { length: 0.5, rootRadius: 0.1, tipRadius: 0.045, dir: [1, 0.22, 0.02], y: 1, spread: 0.36 }
@@ -65097,7 +65097,7 @@ vec3 jellyW(vec3 w) {
   init_plush_schema();
   init_fluffies_family();
   var FLUFFIES_FUR = {
-    length: 0.052,
+    length: 0.038,
     shells: 26,
     knit: false,
     bumpScale: 1,
@@ -65114,11 +65114,11 @@ vec3 jellyW(vec3 w) {
   var FLUFFIES_FUR_DENSITY_BOOST = 1.7;
   var FLUFFIES_PLUSH = {
     shells: 28,
-    strandDensity: 104,
+    strandDensity: 132,
     clumpScale: 13,
-    clumping: 0.5,
-    taper: 0.24,
-    lean: 0.9,
+    clumping: 0.62,
+    taper: 0.3,
+    lean: 0.65,
     wiggle: 8e-3,
     rootShade: 0.44,
     sheen: 0.18,
@@ -65196,14 +65196,14 @@ vec3 jellyW(vec3 w) {
   init_fluffies_family();
   var FLUFFIES_EYES = {
     shape: "sphere",
-    spacing: 0.54,
-    size: 0.34,
+    spacing: 0.66,
+    size: 0.26,
     height: 0,
     depth: 0.8,
     lid: 0,
     color: "#c8862a",
-    outline: "#241a12",
-    outlineWidth: 0.14,
+    outline: "#6b4620",
+    outlineWidth: 0.04,
     pupil: true,
     pupilStyle: "fill",
     tint: false

@@ -16,7 +16,7 @@ import { getSpecies, resolveParts, silhouetteOf } from '../fluffies.parts.ts';
 
 /** Upper-limb feel per `arms` part: where the arms leave the body and how far they reach. */
 const ARM_LAYOUTS: Record<string, { length: number; rootRadius: number; tipRadius: number; dir: [number, number, number]; y: number; spread: number }> = {
-  paws: { length: 0.3, rootRadius: 0.145, tipRadius: 0.13, dir: [1, -0.3, 0.16], y: 0.98, spread: 0.4 },
+  paws: { length: 0.26, rootRadius: 0.165, tipRadius: 0.155, dir: [1, -0.45, 0.14], y: 0.98, spread: 0.4 },
   forelegs: { length: 0.46, rootRadius: 0.125, tipRadius: 0.105, dir: [1, -0.42, 0.12], y: 0.95, spread: 0.42 },
   flippers: { length: 0.4, rootRadius: 0.135, tipRadius: 0.06, dir: [1, -0.1, 0.06], y: 1.02, spread: 0.38 },
   wings: { length: 0.5, rootRadius: 0.1, tipRadius: 0.045, dir: [1, 0.22, 0.02], y: 1.0, spread: 0.36 },

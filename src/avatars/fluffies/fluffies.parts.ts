@@ -189,7 +189,7 @@ export const FLUFFIES_PART_CATALOG: Record<FluffiesSlot, FluffiesPartOption[]> =
 /** Base proportions every species starts from (the blueprint's "Chubby Egg"). */
 export const CHUBBY_EGG: FluffiesBodyParams = {
   headR: 0.5,
-  headW: 1.14,
+  headW: 1.2,
   headH: 1.0,
   headD: 0.98,
   headY: 0.62,
@@ -228,7 +228,7 @@ export const FLUFFIES_SPECIES: Record<string, FluffiesSpecies> = {
     name: 'Bear',
     tagline: 'Round ears, a soft snout, plush paws',
     palette: { fur: '#a4713f', belly: '#f0dcc0', accent: '#4a3423', accent2: '#d9b48f' },
-    body: P({}),
+    body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
     parts: { body: 'chubby-egg', head: 'round', ears: 'round', horns: 'none', crest: 'none', eyes: 'bead', nose: 'snout', mouth: 'smile', arms: 'paws', feet: 'paws', tail: 'nub', belly: 'belly' },
     markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }],
     shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],

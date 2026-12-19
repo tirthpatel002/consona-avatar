@@ -11,7 +11,7 @@ import { FLUFFIES_FAMILY } from './fluffies.family.ts';
 
 /** Dense short pile: the fur length is small, the strand count is high. */
 export const FLUFFIES_FUR: Required<AvatarFurOptions> = {
-  length: 0.052,
+  length: 0.038,
   shells: 26,
   knit: false,
   bumpScale: 1,
@@ -31,11 +31,11 @@ export const FLUFFIES_FUR_DENSITY_BOOST = 1.7;
 /** Plush shell look: many short shells, tight clumps, a soft rim. */
 export const FLUFFIES_PLUSH: Partial<ShellFurParams> = {
   shells: 28,
-  strandDensity: 104,
+  strandDensity: 132,
   clumpScale: 13,
-  clumping: 0.5,
-  taper: 0.24,
-  lean: 0.9,
+  clumping: 0.62,
+  taper: 0.3,
+  lean: 0.65,
   wiggle: 0.008,
   rootShade: 0.44,
   sheen: 0.18,
