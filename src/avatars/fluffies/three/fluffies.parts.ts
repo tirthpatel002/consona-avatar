@@ -188,7 +188,7 @@ function buildParts(ctx: RigBuildContext): void {
   const beak = parts.nose === 'bill-duck' || parts.nose.startsWith('beak');
 
   if (parts.nose === 'snout') {
-    const nose = new THREE.Mesh(ball(0.068, 0.05, 0.05), smoothMaterial(pal.accent, 0.3, 0.6));
+    const nose = new THREE.Mesh(ball(0.055, 0.042, 0.042), smoothMaterial(pal.accent, 0.3, 0.6));
     nose.position.copy(faceLocal).add(new THREE.Vector3(0, 0.02, 0.01));
     head.add(nose);
   } else if (parts.nose === 'muzzle') {
@@ -226,7 +226,7 @@ function buildParts(ctx: RigBuildContext): void {
   // a short plush arm from the shoulder with a lighter paw tip, on its own pivot
   const armKind = parts.arms;
   const ARM = {
-    paws: { len: 0.16, r0: 0.125, r1: 0.12, tip: 0.135, out: 0.52, tipColor: pal.belly },
+    paws: { len: 0.18, r0: 0.13, r1: 0.12, tip: 0.13, out: 0.42, tipColor: pal.belly },
     forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
     flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
     wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 },
@@ -234,7 +234,7 @@ function buildParts(ctx: RigBuildContext): void {
   const armSpec = ARM[armKind as keyof typeof ARM] ?? ARM.paws;
 
   for (const side of [-1, 1] as const) {
-    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.1], [0, 0, side * -0.28]);
+    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.12], [0, 0, side * -0.22]);
     joint(shoulder).side = side;
     // a rounded plush arm (a capsule, not a blade): thick at the shoulder, round at the paw
     const arm = furMesh(new THREE.CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
@@ -324,6 +324,8 @@ function buildParts(ctx: RigBuildContext): void {
     return m && typeof m === 'object' ? (m.open ?? 0.08) : 0.08;
   })();
   let lastOpen = mouthBase;
+  let talking = false;
+  let restShape = 'smile';
   let base = mouthBase;
   let t = 0;
 
@@ -340,6 +342,15 @@ function buildParts(ctx: RigBuildContext): void {
     const m = frame.definition.mouth;
     if (m && typeof m === 'object') {
       if (Math.abs((m.open ?? 0) - lastOpen) > 1e-6) base = m.open ?? 0; // someone else moved the slider
+      // the resting mouth is a closed line; talking needs an open shape for `open` to mean anything
+      if (amp > 0.02 && !talking) {
+        talking = true;
+        restShape = m.shape ?? 'smile';
+        m.shape = 'grin';
+      } else if (amp <= 0.02 && talking) {
+        talking = false;
+        m.shape = restShape;
+      }
       const target = amp > 0.02 ? base + (1 - base) * amp : base;
       m.open = target;
       lastOpen = target;

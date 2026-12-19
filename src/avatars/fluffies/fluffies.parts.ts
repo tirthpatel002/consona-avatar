@@ -238,11 +238,11 @@ export const FLUFFIES_SPECIES: Record<string, FluffiesSpecies> = {
     palette: { fur: '#a4713f', belly: '#f0dcc0', accent: '#4a3423', accent2: '#d9b48f' },
     body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
     parts: { body: 'chubby-egg', head: 'round', ears: 'round', horns: 'none', crest: 'none', eyes: 'bead', nose: 'snout', mouth: 'smile', arms: 'paws', feet: 'paws', tail: 'nub', belly: 'belly' },
-    markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.21, 0.15], front: 0.25, soft: 0.45 }],
+    markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.45 }],
     shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
     anchor: { y: 0.46, width: 0.7, height: 0.62 },
     eye: { size: 0.34, spacing: 0.54, depth: 0.8, outlineWidth: 0.14 },
-    mouth: { shape: 'grin', width: 0.3 },
+    mouth: { shape: 'smile', width: 0.26 },
   },
   calf: {
     id: 'calf',

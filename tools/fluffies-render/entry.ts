@@ -54,7 +54,7 @@ const key = new THREE.DirectionalLight(0xfff3e2, 2.9);
 key.position.set(-3.4, 6.2, 4.6);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
-key.shadow.radius = 9;
+key.shadow.radius = 22;
 key.shadow.bias = -0.0006;
 const cam = key.shadow.camera;
 cam.left = -4;
@@ -71,7 +71,7 @@ stage.scene.add(fill);
 
 stage.scene.add(new THREE.HemisphereLight(0xffffff, 0xeee7dd, 0.75));
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: 0x8a7f74, opacity: 0.3 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: 0x9a9089, opacity: 0.2 }));
 ground.rotation.x = -Math.PI / 2;
 ground.position.y = 0.001;
 ground.receiveShadow = true;

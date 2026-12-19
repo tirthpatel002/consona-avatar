@@ -54683,11 +54683,11 @@ attribute vec3 tubeVert;
           palette: { fur: "#a4713f", belly: "#f0dcc0", accent: "#4a3423", accent2: "#d9b48f" },
           body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
           parts: { body: "chubby-egg", head: "round", ears: "round", horns: "none", crest: "none", eyes: "bead", nose: "snout", mouth: "smile", arms: "paws", feet: "paws", tail: "nub", belly: "belly" },
-          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.21, 0.15], front: 0.25, soft: 0.45 }],
+          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.45 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
           anchor: { y: 0.46, width: 0.7, height: 0.62 },
           eye: { size: 0.34, spacing: 0.54, depth: 0.8, outlineWidth: 0.14 },
-          mouth: { shape: "grin", width: 0.3 }
+          mouth: { shape: "smile", width: 0.26 }
         },
         calf: {
           id: "calf",
@@ -55397,7 +55397,7 @@ attribute vec3 tubeVert;
     const faceLocal = new Vector3(face.p.x, face.p.y - Y(sil.headY), face.p.z);
     const beak = parts.nose === "bill-duck" || parts.nose.startsWith("beak");
     if (parts.nose === "snout") {
-      const nose = new Mesh(ball(0.068, 0.05, 0.05), smoothMaterial(pal.accent, 0.3, 0.6));
+      const nose = new Mesh(ball(0.055, 0.042, 0.042), smoothMaterial(pal.accent, 0.3, 0.6));
       nose.position.copy(faceLocal).add(new Vector3(0, 0.02, 0.01));
       head.add(nose);
     } else if (parts.nose === "muzzle") {
@@ -55427,14 +55427,14 @@ attribute vec3 tubeVert;
     }
     const armKind = parts.arms;
     const ARM = {
-      paws: { len: 0.16, r0: 0.125, r1: 0.12, tip: 0.135, out: 0.52, tipColor: pal.belly },
+      paws: { len: 0.18, r0: 0.13, r1: 0.12, tip: 0.13, out: 0.42, tipColor: pal.belly },
       forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
       flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
       wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 }
     };
     const armSpec = ARM[armKind] ?? ARM.paws;
     for (const side of [-1, 1]) {
-      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.1], [0, 0, side * -0.28]);
+      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.12], [0, 0, side * -0.22]);
       joint(shoulder).side = side;
       const arm = furMesh(new CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
       shoulder.add(arm);
@@ -55514,6 +55514,8 @@ attribute vec3 tubeVert;
       return m && typeof m === "object" ? m.open ?? 0.08 : 0.08;
     })();
     let lastOpen = mouthBase;
+    let talking = false;
+    let restShape = "smile";
     let base = mouthBase;
     let t = 0;
     ctx.updaters.push((frame) => {
@@ -55526,6 +55528,14 @@ attribute vec3 tubeVert;
       const m = frame.definition.mouth;
       if (m && typeof m === "object") {
         if (Math.abs((m.open ?? 0) - lastOpen) > 1e-6) base = m.open ?? 0;
+        if (amp2 > 0.02 && !talking) {
+          talking = true;
+          restShape = m.shape ?? "smile";
+          m.shape = "grin";
+        } else if (amp2 <= 0.02 && talking) {
+          talking = false;
+          m.shape = restShape;
+        }
         const target2 = amp2 > 0.02 ? base + (1 - base) * amp2 : base;
         m.open = target2;
         lastOpen = target2;
@@ -59267,6 +59277,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
   var SDF_RES = 128;
   var PUP_RINGS = 8;
   var PUP_VERTS = PUP_RINGS * SEG;
+  var HL_SEG = 28;
   var PUP_FILL = 0.52;
   var PUP_EDGE_OUT = 0.66;
   var PUP_EDGE_W = 0.12;
@@ -59444,6 +59455,9 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     rimMaterial;
     pupil;
     pupilMaterial;
+    /** Painted catchlights (a large soft one upper-left, a small dot lower-right). */
+    highlight;
+    dot;
     /** Eased preset pose (no blink) and the shown pose (with blink). */
     pose = { ...NEUTRAL_EYE };
     shown = { ...NEUTRAL_EYE };
@@ -59468,7 +59482,25 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       this.pupil = new Mesh(makeGeometry(PUP_VERTS, pupIdx), this.pupilMaterial);
       this.pupil.name = `eye-${side}-pupil`;
       this.pupil.visible = false;
-      for (const m of [this.mesh, this.rim, this.pupil]) m.frustumCulled = false;
+      const paint = () => new MeshBasicMaterial({ color: 16777215, transparent: true, depthWrite: false, toneMapped: false });
+      const disc = () => {
+        const g = new BufferGeometry();
+        const n = 1 + HL_SEG;
+        g.setAttribute("position", new BufferAttribute(new Float32Array(n * 3), 3));
+        const idx = [];
+        for (let j = 0; j < HL_SEG; j++) idx.push(0, 1 + j, 1 + (j + 1) % HL_SEG);
+        g.setIndex(idx);
+        return g;
+      };
+      const hlMat = paint();
+      hlMat.opacity = 0.92;
+      this.highlight = new Mesh(disc(), hlMat);
+      this.highlight.name = `eye-${side}-catchlight`;
+      const dotMat = paint();
+      dotMat.opacity = 0.8;
+      this.dot = new Mesh(disc(), dotMat);
+      this.dot.name = `eye-${side}-catchlight-dot`;
+      for (const m of [this.mesh, this.rim, this.pupil, this.highlight, this.dot]) m.frustumCulled = false;
     }
   };
   var EyeRig = class {
@@ -59535,7 +59567,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       this.rimTpl = rimTemplate(this.tpl, this.defaults.outlineWidth);
       const ei = eyeIndex(), ri = rimIndex(), pi = pupIndex();
       this.eyes = [new Eye("left", ei, ri, pi), new Eye("right", ei, ri, pi)];
-      for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil);
+      for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil, e.highlight, e.dot);
       this.syncMaskShape();
     }
     get shape() {
@@ -59743,6 +59775,29 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       write(e.mesh.geometry, this.tpl.exy, this.tpl.eh, 0);
       posLid(this.tpl, this.rimTpl, blink);
       write(e.rim.geometry, this.rimTpl.rxy, this.rimTpl.rh, 2e-3 * r);
+      const paint = (g, cu, cv, rad) => {
+        const pos = g.attributes.position;
+        const arr = pos.array;
+        const place = (i, uu, vv) => {
+          const u = uu * r;
+          const v = vv * r;
+          const surf = F.a * u + F.b * v + F.cu * u * u + F.cv * v * v;
+          const rho = Math.min(1, Math.hypot(uu, vv));
+          const h = relief * Math.sqrt(Math.max(0, 1 - rho * rho)) + surf - sink + 6e-3 * r;
+          arr[i * 3] = F.c.x + F.t1.x * u + F.t2.x * v + F.n.x * h;
+          arr[i * 3 + 1] = F.c.y + F.t1.y * u + F.t2.y * v + F.n.y * h;
+          arr[i * 3 + 2] = F.c.z + F.t1.z * u + F.t2.z * v + F.n.z * h;
+        };
+        place(0, cu, cv);
+        for (let j = 0; j < HL_SEG; j++) {
+          const a = j / HL_SEG * Math.PI * 2;
+          place(1 + j, cu + Math.cos(a) * rad, cv + Math.sin(a) * rad);
+        }
+        pos.needsUpdate = true;
+        g.computeBoundingSphere();
+      };
+      paint(e.highlight.geometry, e.sgn * -0.34, 0.38, 0.3);
+      paint(e.dot.geometry, e.sgn * 0.34, -0.3, 0.1);
       if (pup) {
         const { pxy, ph } = this;
         for (let k = 0; k < PUP_RINGS; k++) {
@@ -65242,7 +65297,7 @@ vec3 jellyW(vec3 w) {
     spacing: 0.8,
     size: 0.19,
     height: 0,
-    depth: 0.8,
+    depth: 0.45,
     lid: 0,
     color: "#c8862a",
     outline: "#6b4620",
@@ -65318,7 +65373,7 @@ ${e instanceof Error ? e.stack ?? "" : ""}`;
   key.position.set(-3.4, 6.2, 4.6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
-  key.shadow.radius = 9;
+  key.shadow.radius = 22;
   key.shadow.bias = -6e-4;
   var cam = key.shadow.camera;
   cam.left = -4;
@@ -65332,7 +65387,7 @@ ${e instanceof Error ? e.stack ?? "" : ""}`;
   fill2.position.set(4.5, 2.4, 3.2);
   stage.scene.add(fill2);
   stage.scene.add(new HemisphereLight(16777215, 15656925, 0.75));
-  var ground = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ color: 9076596, opacity: 0.3 }));
+  var ground = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ color: 10129545, opacity: 0.2 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = 1e-3;
   ground.receiveShadow = true;

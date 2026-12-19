@@ -21,7 +21,7 @@ export const FLUFFIES_EYES: ResolvedEyesOptions = {
   spacing: 0.8,
   size: 0.19,
   height: 0,
-  depth: 0.8,
+  depth: 0.45,
   lid: 0,
   color: '#c8862a',
   outline: '#6b4620',

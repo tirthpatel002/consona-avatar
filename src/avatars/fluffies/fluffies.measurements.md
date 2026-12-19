@@ -38,3 +38,17 @@ and are marked as unmeasured in `fluffies.parts.ts`.
 2. Ears: bounding box of the head silhouette above the eye band, per species.
 3. Limbs: arm length and thickness (bird, duck, penguin wings are measurable as the width beyond the body), foot height (bottom band of the figure).
 4. Fur colour per region: dominant colour of the head band, the belly patch and the accent parts (beak, hooves), sampled away from the shading gradient.
+
+## Eye numbers, measured on the frame and on his calf
+
+Same script (`measurements/` face pass), amber ring as the iris, near-black as the pupil:
+
+| frame | iris px (w×h) | pupil px | pupil / iris |
+|---|---|---|---|
+| ours (bear, 1024) | 187 × 320 | 124 / 167 | 0.66 / 0.89 |
+| his calf (1024) | 309 × 384 | 248 / 259 | 0.80 / 0.84 |
+
+So the pupil size is inside his range; the difference the eye still carries is the
+iris itself — his is a deeper, darker amber with a gradient toward the rim, ours is
+a flat bright amber. Colour, not size, is the remaining gap. The masks are noisy
+(the amber test also catches the catchlight and the blush), so treat these as ±10%.

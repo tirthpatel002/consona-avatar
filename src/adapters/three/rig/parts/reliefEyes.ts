@@ -75,6 +75,8 @@ const SDF_RES = 128;
 /** Pupil patch rings (persistent grid; radii animate between fill / edge). */
 const PUP_RINGS = 8;
 const PUP_VERTS = PUP_RINGS * SEG;
+/** Segments of a painted catchlight disc. */
+const HL_SEG = 28;
 /** Pupil radius fractions of the eye boundary: fill cap outer radius, edge ring outer radius / width. */
 const PUP_FILL = 0.52;
 const PUP_EDGE_OUT = 0.66;
@@ -321,6 +323,9 @@ class Eye {
   readonly rimMaterial: THREE.MeshStandardMaterial;
   readonly pupil: THREE.Mesh;
   readonly pupilMaterial: THREE.MeshPhysicalMaterial;
+  /** Painted catchlights (a large soft one upper-left, a small dot lower-right). */
+  readonly highlight: THREE.Mesh;
+  readonly dot: THREE.Mesh;
   /** Eased preset pose (no blink) and the shown pose (with blink). */
   readonly pose: EyePose = { ...NEUTRAL_EYE };
   readonly shown: EyePose = { ...NEUTRAL_EYE };
@@ -348,7 +353,26 @@ class Eye {
     this.pupil = new THREE.Mesh(makeGeometry(PUP_VERTS, pupIdx), this.pupilMaterial);
     this.pupil.name = `eye-${side}-pupil`;
     this.pupil.visible = false;
-    for (const m of [this.mesh, this.rim, this.pupil]) m.frustumCulled = false;
+    // painted, not specular: a flat white disc that reads the way a hand-painted eye does
+    const paint = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false });
+    const disc = () => {
+      const g = new THREE.BufferGeometry();
+      const n = 1 + HL_SEG;
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      const idx: number[] = [];
+      for (let j = 0; j < HL_SEG; j++) idx.push(0, 1 + j, 1 + ((j + 1) % HL_SEG));
+      g.setIndex(idx);
+      return g;
+    };
+    const hlMat = paint();
+    hlMat.opacity = 0.92;
+    this.highlight = new THREE.Mesh(disc(), hlMat);
+    this.highlight.name = `eye-${side}-catchlight`;
+    const dotMat = paint();
+    dotMat.opacity = 0.8;
+    this.dot = new THREE.Mesh(disc(), dotMat);
+    this.dot.name = `eye-${side}-catchlight-dot`;
+    for (const m of [this.mesh, this.rim, this.pupil, this.highlight, this.dot]) m.frustumCulled = false;
   }
 }
 
@@ -435,7 +459,7 @@ export class EyeRig {
     this.rimTpl = rimTemplate(this.tpl, this.defaults.outlineWidth);
     const ei = eyeIndex(), ri = rimIndex(), pi = pupIndex();
     this.eyes = [new Eye('left', ei, ri, pi), new Eye('right', ei, ri, pi)];
-    for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil);
+    for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil, e.highlight, e.dot);
     this.syncMaskShape();
   }
 
@@ -666,6 +690,31 @@ export class EyeRig {
     write(e.mesh.geometry, this.tpl.exy, this.tpl.eh, 0);
     posLid(this.tpl, this.rimTpl, blink);
     write(e.rim.geometry, this.rimTpl.rxy, this.rimTpl.rh, 0.002 * r);
+    // painted catchlights ride the dome: a big soft one upper-left, a small bright dot lower-right
+    const paint = (g: THREE.BufferGeometry, cu: number, cv: number, rad: number) => {
+      const pos = g.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      const place = (i: number, uu: number, vv: number) => {
+        const u = uu * r;
+        const v = vv * r;
+        const surf = F.a * u + F.b * v + F.cu * u * u + F.cv * v * v;
+        const rho = Math.min(1, Math.hypot(uu, vv));
+        const h = relief * Math.sqrt(Math.max(0, 1 - rho * rho)) + surf - sink + 0.006 * r;
+        arr[i * 3] = F.c.x + F.t1.x * u + F.t2.x * v + F.n.x * h;
+        arr[i * 3 + 1] = F.c.y + F.t1.y * u + F.t2.y * v + F.n.y * h;
+        arr[i * 3 + 2] = F.c.z + F.t1.z * u + F.t2.z * v + F.n.z * h;
+      };
+      place(0, cu, cv);
+      for (let j = 0; j < HL_SEG; j++) {
+        const a = (j / HL_SEG) * Math.PI * 2;
+        place(1 + j, cu + Math.cos(a) * rad, cv + Math.sin(a) * rad);
+      }
+      pos.needsUpdate = true;
+      g.computeBoundingSphere();
+    };
+    paint(e.highlight.geometry, e.sgn * -0.34, 0.38, 0.3);
+    paint(e.dot.geometry, e.sgn * 0.34, -0.3, 0.1);
+
     if (pup) {
       // patch on the outermost dome surface, tracing the shape (radial grid: same columns as the eye)
       const { pxy, ph } = this;
