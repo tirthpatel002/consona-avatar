@@ -25,7 +25,7 @@ const ARM_LAYOUTS: Record<string, { length: number; rootRadius: number; tipRadiu
 /** The family's rig profile: the body, its plush skin, the eyes, the parts, the mouth, then dynamics. */
 export function registerFluffiesRig(): void {
   registerRigProfile(FLUFFIES_FAMILY, {
-    atoms: ['sdfBody', 'shellFur', 'reliefEyes', 'fluffies:parts', 'tentacles', 'reliefMouth', 'accessories', 'atoms', 'effects', 'jelly'],
+    atoms: ['sdfBody', 'shellFur', 'reliefEyes', 'fluffies:parts', 'reliefMouth', 'accessories', 'atoms', 'effects', 'jelly'],
     bodyCenterY: FLUFFIES_BODY_CENTER_Y,
     pivots: [],
   });

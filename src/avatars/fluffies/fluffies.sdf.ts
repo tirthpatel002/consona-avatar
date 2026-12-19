@@ -154,6 +154,14 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
     resolution: Math.round(input.resolution ?? 84),
     attributes: {
       furTint: (pos, n) => tint(pos[0], pos[1], pos[2], n[2]),
+      // the head rests on the shoulders: darken the fur in the crease where they meet
+      furAO: (pos) => {
+        const creaseY = p.headY - hry * 0.78;
+        const d = (pos[1] - creaseY) / 0.1;
+        const band = Math.exp(-d * d);
+        const side = 1 - Math.min(1, Math.abs(pos[0]) / 0.6);
+        return 1 - 0.55 * band * (0.3 + 0.7 * side);
+      },
     },
   };
 }

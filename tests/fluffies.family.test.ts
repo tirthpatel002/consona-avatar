@@ -8,8 +8,8 @@ import { test } from 'node:test';
 import '../src/avatars/fluffies/install.ts';
 import { getAvatarPreset, listAvatarPresets, listAvatarAtoms, listAvatarAtomVariants, composeAvatar, getAvatarFamily } from '../src/core/catalog/catalog.ts';
 import { FLUFFIES_FAMILY } from '../src/avatars/fluffies/fluffies.family.ts';
-import { FLUFFIES_SPECIES, FLUFFIES_SPECIES_ORDER, silhouetteOf, getSpecies } from '../src/avatars/fluffies/fluffies.parts.ts';
-import { createFluffiesField } from '../src/avatars/fluffies/fluffies.sdf.ts';
+import { FLUFFIES_BASE_TORSO, FLUFFIES_BODY_SHAPES, FLUFFIES_SPECIES, FLUFFIES_SPECIES_ORDER, silhouetteOf, getSpecies } from '../src/avatars/fluffies/fluffies.parts.ts';
+import { createFluffiesField, fieldSurfaceAt } from '../src/avatars/fluffies/fluffies.sdf.ts';
 import { listChannels } from '../src/core/channel/channel.ts';
 import { listBehaviors } from '../src/core/animation/behaviors.ts';
 
@@ -45,7 +45,9 @@ test('every slot is an atom with swappable variants', () => {
   const atoms = listAvatarAtoms(FLUFFIES_FAMILY).map((a) => a.id);
   for (const slot of ['species', 'body', 'head', 'ears', 'horns', 'crest', 'eyes', 'nose', 'mouth', 'arms', 'feet', 'tail', 'belly']) {
     assert.ok(atoms.includes(slot), `${slot} atom registered`);
-    assert.ok(listAvatarAtomVariants(slot, FLUFFIES_FAMILY).length > 1, `${slot} has variants`);
+    const variants = listAvatarAtomVariants(slot, FLUFFIES_FAMILY).length;
+    if (slot === 'body') assert.equal(variants, 1, 'the body slot is the ONE shared silhouette, by design');
+    else assert.ok(variants > 1, `${slot} has variants`);
   }
   // swapping a slot keeps the species and changes only that part
   const swapped = composeAvatar({ family: FLUFFIES_FAMILY, atoms: { species: 'bear', ears: 'long', feet: 'hooves', tail: 'plume' } });
@@ -98,4 +100,31 @@ test('presets are listed for every species', () => {
   const ids = listAvatarPresets(FLUFFIES_FAMILY).map((p) => p.id);
   for (const id of FLUFFIES_SPECIES_ORDER) assert.ok(ids.includes(`fluffies-${id}`), `preset fluffies-${id}`);
   assert.ok(ids.length >= 8, 'species + the two crossbreeds');
+});
+
+test('every species composes the ONE shared torso', () => {
+  for (const id of FLUFFIES_SPECIES_ORDER) {
+    const s = FLUFFIES_SPECIES[id]!;
+    for (const bodyId of Object.keys(FLUFFIES_BODY_SHAPES)) {
+      const sil = silhouetteOf(s, bodyId, s.parts.head);
+      for (const [k, v] of Object.entries(FLUFFIES_BASE_TORSO)) {
+        assert.equal((sil as unknown as Record<string, number>)[k], v, `${id} / ${bodyId} changed the torso: ${k}`);
+      }
+    }
+  }
+});
+
+test('the torso surface is identical across species', () => {
+  const front = (id: string): number[] => {
+    const s = FLUFFIES_SPECIES[id]!;
+    const field = createFluffiesField({ ...silhouetteOf(s, s.parts.body, s.parts.head), markings: [] });
+    // below the neck blend: the head legitimately softens the torso right under itself
+    return [-0.42, -0.34, -0.26].map((y) => {
+      const hit = fieldSurfaceAt(field, 0, y);
+      assert.ok(hit, `${id} has a torso surface at ${y}`);
+      return Math.round(hit!.z * 1e6) / 1e6;
+    });
+  };
+  const reference = front('bear');
+  for (const id of FLUFFIES_SPECIES_ORDER) assert.deepEqual(front(id), reference, `${id} draws a different torso`);
 });

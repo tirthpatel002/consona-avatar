@@ -188,7 +188,7 @@ function buildParts(ctx: RigBuildContext): void {
   const beak = parts.nose === 'bill-duck' || parts.nose.startsWith('beak');
 
   if (parts.nose === 'snout') {
-    const nose = new THREE.Mesh(ball(0.08, 0.058, 0.055), smoothMaterial(pal.accent, 0.3, 0.6));
+    const nose = new THREE.Mesh(ball(0.068, 0.05, 0.05), smoothMaterial(pal.accent, 0.3, 0.6));
     nose.position.copy(faceLocal).add(new THREE.Vector3(0, 0.02, 0.01));
     head.add(nose);
   } else if (parts.nose === 'muzzle') {
@@ -220,6 +220,41 @@ function buildParts(ctx: RigBuildContext): void {
         : new THREE.Mesh(new THREE.ConeGeometry(parts.nose === 'beak-penguin' ? 0.058 : 0.042, parts.nose === 'beak-penguin' ? 0.18 : 0.13, 20).rotateX(Math.PI / 2), smoothMaterial(pal.accent2, 0.45, 0.4));
     lower.position.set(0, -0.02, parts.nose === 'bill-duck' ? 0.08 : 0.08);
     jaw.add(lower);
+  }
+
+  // ---------------------------------------------------------------- arms
+  // a short plush arm from the shoulder with a lighter paw tip, on its own pivot
+  const armKind = parts.arms;
+  const ARM = {
+    paws: { len: 0.16, r0: 0.125, r1: 0.12, tip: 0.135, out: 0.52, tipColor: pal.belly },
+    forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
+    flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
+    wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 },
+  } as const;
+  const armSpec = ARM[armKind as keyof typeof ARM] ?? ARM.paws;
+
+  for (const side of [-1, 1] as const) {
+    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.1], [0, 0, side * -0.28]);
+    joint(shoulder).side = side;
+    // a rounded plush arm (a capsule, not a blade): thick at the shoulder, round at the paw
+    const arm = furMesh(new THREE.CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
+    shoulder.add(arm);
+    const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 0.95), 1.1, armSpec.tipColor);
+    tip.position.set(0, -armSpec.len - armSpec.tip * 0.45, 0.01);
+    shoulder.add(tip);
+  }
+
+  // ---------------------------------------------------------------- blush
+  // two soft rosy patches under the outer corner of each eye (airbrushed on the pile)
+  for (const side of [-1, 1] as const) {
+    const cheek = surface(ctx, side * sil.cheekX * 1.02, sil.cheekY + 0.01);
+    const patch = new THREE.Mesh(
+      ball(0.082, 0.056, 0.012, 24, 14),
+      new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#e8836f'), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false }),
+    );
+    patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.055);
+    patch.renderOrder = 3;
+    ctx.procedural.add(patch);
   }
 
   // ---------------------------------------------------------------- feet
@@ -325,6 +360,9 @@ function buildParts(ctx: RigBuildContext): void {
     // tail: mood lifts and quickens the wag
     const wag = Math.sin(t * (2.2 + 1.6 * Math.max(0, tailMood))) * (0.05 + 0.14 * Math.abs(tailMood));
     compose('tail', [0.25 * tailMood, wag, 0], [0, 0, 0]);
+    // arms: the mood lifts them a little, and a behavior can request a pose
+    compose('armL', [0, 0, -0.18 * tailMood], [0, 0, 0.015 * Math.sin(t * 1.1)]);
+    compose('armR', [0, 0, 0.18 * tailMood], [0, 0, -0.015 * Math.sin(t * 1.1)]);
     // jaw: the beak opens with speech
     if (ctx.pivots.jaw) {
       const j = ctx.pivots.jaw;

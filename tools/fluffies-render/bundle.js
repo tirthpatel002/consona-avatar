@@ -54571,15 +54571,13 @@ attribute vec3 tubeVert;
     const head = headId && FLUFFIES_HEAD_SHAPES[headId] || {};
     return { ...species.body, ...species.head ?? {}, ...body, ...head };
   }
-  var FLUFFIES_PART_CATALOG, CHUBBY_EGG, P, FLUFFIES_SPECIES, FLUFFIES_SPECIES_ORDER, FLUFFIES_BODY_SHAPES, FLUFFIES_HEAD_SHAPES;
+  var FLUFFIES_PART_CATALOG, FLUFFIES_BASE_TORSO, CHUBBY_EGG, P, FLUFFIES_SPECIES, FLUFFIES_SPECIES_ORDER, FLUFFIES_BODY_SHAPES, FLUFFIES_HEAD_SHAPES;
   var init_fluffies_parts = __esm({
     "src/avatars/fluffies/fluffies.parts.ts"() {
       "use strict";
       FLUFFIES_PART_CATALOG = {
         body: [
-          { id: "chubby-egg", name: "Chubby Egg", description: "The family silhouette: big head, plump low belly, no neck" },
-          { id: "pear", name: "Soft Pear", description: "Narrower chest, a heavier belly" },
-          { id: "round", name: "Round", description: "Even, ball-like torso" }
+          { id: "chubby-egg", name: "Chubby Egg", description: "The family silhouette: big head, plump low belly, no neck" }
         ],
         head: [
           { id: "round", name: "Round", description: "The blueprint head" },
@@ -54646,20 +54644,23 @@ attribute vec3 tubeVert;
           { id: "none", name: "None" }
         ]
       };
-      CHUBBY_EGG = {
-        headR: 0.5,
-        headW: 1.2,
-        headH: 1,
-        headD: 0.98,
-        headY: 0.62,
-        crown: 0.18,
+      FLUFFIES_BASE_TORSO = {
         chestR: 0.46,
         chestY: -0.12,
         bellyR: 0.62,
         bellyY: -0.46,
         bottomR: 0.5,
         bottomY: -0.7,
-        torsoD: 0.94,
+        torsoD: 0.94
+      };
+      CHUBBY_EGG = {
+        headR: 0.5,
+        headW: 1.16,
+        headH: 1,
+        headD: 0.98,
+        headY: 0.62,
+        crown: 0,
+        ...FLUFFIES_BASE_TORSO,
         legX: 0.2,
         legR: 0.15,
         legTop: -0.42,
@@ -54682,11 +54683,11 @@ attribute vec3 tubeVert;
           palette: { fur: "#a4713f", belly: "#f0dcc0", accent: "#4a3423", accent2: "#d9b48f" },
           body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
           parts: { body: "chubby-egg", head: "round", ears: "round", horns: "none", crest: "none", eyes: "bead", nose: "snout", mouth: "smile", arms: "paws", feet: "paws", tail: "nub", belly: "belly" },
-          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }],
+          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.21, 0.15], front: 0.25, soft: 0.45 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
           anchor: { y: 0.46, width: 0.7, height: 0.62 },
           eye: { size: 0.34, spacing: 0.54, depth: 0.8, outlineWidth: 0.14 },
-          mouth: { shape: "grin", width: 0.2 }
+          mouth: { shape: "grin", width: 0.3 }
         },
         calf: {
           id: "calf",
@@ -54694,7 +54695,7 @@ attribute vec3 tubeVert;
           tagline: "Shaggy ginger coat, cream horns, a wide muzzle",
           palette: { fur: "#b2602c", belly: "#f2d9bd", accent: "#7a5a48", accent2: "#e8d6b8" },
           body: P({ headY: 0.5, headW: 1.12, muzzleR: 0.2, muzzleY: 0.26, muzzleW: 1.25, cheekR: 0.17, cheekX: 0.29, crown: 0.1 }),
-          parts: { body: "pear", head: "wide", ears: "side", horns: "calf", crest: "tuft", eyes: "bead", nose: "muzzle", mouth: "smile", arms: "forelegs", feet: "hooves", tail: "plume", belly: "belly" },
+          parts: { body: "chubby-egg", head: "wide", ears: "side", horns: "calf", crest: "tuft", eyes: "bead", nose: "muzzle", mouth: "smile", arms: "forelegs", feet: "hooves", tail: "plume", belly: "belly" },
           markings: [{ at: [0, -0.36], radii: [0.34, 0.42], front: 0.1 }],
           shortFur: [{ at: [0, 0.26, 0.46], radii: [0.32, 0.2, 0.32], length: 0.55, lighten: 0.08 }],
           anchor: { y: 0.44, width: 0.7, height: 0.6 },
@@ -54708,8 +54709,8 @@ attribute vec3 tubeVert;
           name: "Penguin",
           tagline: "Dark coat, cream face panel, orange beak and feet",
           palette: { fur: "#3c424c", belly: "#efe4d2", accent: "#f0a02a", accent2: "#d98b1f" },
-          body: P({ headW: 1.04, headH: 1, chestR: 0.4, bellyR: 0.48, legR: 0.13, legX: 0.19, muzzleR: 0.14, muzzleY: 0.3, muzzleOut: 0.03, cheekR: 0.12, crown: 0 }),
-          parts: { body: "pear", head: "round", ears: "none", horns: "none", crest: "spike", eyes: "bead-big", nose: "beak-penguin", mouth: "jaw", arms: "flippers", feet: "webbed", tail: "stub", belly: "belly-face" },
+          body: P({ headW: 1.04, headH: 1, legR: 0.13, legX: 0.19, muzzleR: 0.14, muzzleY: 0.3, muzzleOut: 0.03, cheekR: 0.12, crown: 0 }),
+          parts: { body: "chubby-egg", head: "round", ears: "none", horns: "none", crest: "spike", eyes: "bead-big", nose: "beak-penguin", mouth: "jaw", arms: "flippers", feet: "webbed", tail: "stub", belly: "belly-face" },
           markings: [
             { at: [0, -0.34], radii: [0.34, 0.42], front: 0.05, soft: 0.2 },
             { at: [0, 0.48], radii: [0.4, 0.34], front: 0.05, soft: 0.3 }
@@ -54725,8 +54726,8 @@ attribute vec3 tubeVert;
           name: "Duck",
           tagline: "Butter-yellow down, a flat bill, webbed feet",
           palette: { fur: "#f2c66a", belly: "#fdf3dd", accent: "#f0a02a", accent2: "#e08f22" },
-          body: P({ headW: 1.04, headR: 0.47, chestR: 0.39, bellyR: 0.47, legR: 0.12, muzzleR: 0.13, muzzleY: 0.3, muzzleOut: 0.02, cheekR: 0.16, cheekX: 0.27 }),
-          parts: { body: "round", head: "round", ears: "none", horns: "none", crest: "tuft", eyes: "bead-big", nose: "bill-duck", mouth: "jaw", arms: "wings", feet: "webbed", tail: "stub", belly: "belly" },
+          body: P({ headW: 1.04, headR: 0.47, legR: 0.12, muzzleR: 0.13, muzzleY: 0.3, muzzleOut: 0.02, cheekR: 0.16, cheekX: 0.27 }),
+          parts: { body: "chubby-egg", head: "round", ears: "none", horns: "none", crest: "tuft", eyes: "bead-big", nose: "bill-duck", mouth: "jaw", arms: "wings", feet: "webbed", tail: "stub", belly: "belly" },
           markings: [{ at: [0, -0.34], radii: [0.32, 0.4], front: 0.1 }],
           anchor: { y: 0.44, width: 0.7, height: 0.62 },
           eye: { size: 0.41, spacing: 0.48, depth: 0.85, outlineWidth: 0.12 },
@@ -54757,8 +54758,8 @@ attribute vec3 tubeVert;
           name: "Brown bird",
           tagline: "A cream head, a brown body, wide feather wings",
           palette: { fur: "#8b5a2e", belly: "#f0e4cf", accent: "#f0b03a", accent2: "#6b4423" },
-          body: P({ headR: 0.49, headW: 1.06, headH: 0.98, chestR: 0.38, bellyR: 0.45, legR: 0.11, legX: 0.18, muzzleR: 0.12, muzzleY: 0.28, muzzleOut: 0.04, cheekR: 0.14 }),
-          parts: { body: "round", head: "round", ears: "none", horns: "none", crest: "feather", eyes: "bead-big", nose: "beak-bird", mouth: "jaw", arms: "wings", feet: "talons", tail: "fan", belly: "belly-face" },
+          body: P({ headR: 0.49, headW: 1.06, headH: 0.98, legR: 0.11, legX: 0.18, muzzleR: 0.12, muzzleY: 0.28, muzzleOut: 0.04, cheekR: 0.14 }),
+          parts: { body: "chubby-egg", head: "round", ears: "none", horns: "none", crest: "feather", eyes: "bead-big", nose: "beak-bird", mouth: "jaw", arms: "wings", feet: "talons", tail: "fan", belly: "belly-face" },
           markings: [
             { at: [0, -0.32], radii: [0.3, 0.38], front: 0.05, soft: 0.22 },
             { at: [0, 0.5], radii: [0.44, 0.36], front: 0.05, soft: 0.35 }
@@ -54772,9 +54773,8 @@ attribute vec3 tubeVert;
       };
       FLUFFIES_SPECIES_ORDER = ["bear", "calf", "penguin", "duck", "horse", "bird"];
       FLUFFIES_BODY_SHAPES = {
-        "chubby-egg": {},
-        pear: { chestR: 0.42, chestY: 0.04, bellyR: 0.58, bellyY: -0.4, bottomR: 0.46, bottomY: -0.66 },
-        round: { chestR: 0.5, chestY: 0, bellyR: 0.6, bellyY: -0.34, bottomR: 0.52, bottomY: -0.62 }
+        // one silhouette for the family: the shared torso. A second entry here would be drift.
+        "chubby-egg": {}
       };
       FLUFFIES_HEAD_SHAPES = {
         round: {},
@@ -55076,7 +55076,15 @@ attribute vec3 tubeVert;
       key: `fluffies:${JSON.stringify(p)}`,
       resolution: Math.round(input.resolution ?? 84),
       attributes: {
-        furTint: (pos, n) => tint(pos[0], pos[1], pos[2], n[2])
+        furTint: (pos, n) => tint(pos[0], pos[1], pos[2], n[2]),
+        // the head rests on the shoulders: darken the fur in the crease where they meet
+        furAO: (pos) => {
+          const creaseY = p.headY - hry * 0.78;
+          const d = (pos[1] - creaseY) / 0.1;
+          const band = Math.exp(-d * d);
+          const side = 1 - Math.min(1, Math.abs(pos[0]) / 0.6);
+          return 1 - 0.55 * band * (0.3 + 0.7 * side);
+        }
       }
     };
   }
@@ -55389,7 +55397,7 @@ attribute vec3 tubeVert;
     const faceLocal = new Vector3(face.p.x, face.p.y - Y(sil.headY), face.p.z);
     const beak = parts.nose === "bill-duck" || parts.nose.startsWith("beak");
     if (parts.nose === "snout") {
-      const nose = new Mesh(ball(0.08, 0.058, 0.055), smoothMaterial(pal.accent, 0.3, 0.6));
+      const nose = new Mesh(ball(0.068, 0.05, 0.05), smoothMaterial(pal.accent, 0.3, 0.6));
       nose.position.copy(faceLocal).add(new Vector3(0, 0.02, 0.01));
       head.add(nose);
     } else if (parts.nose === "muzzle") {
@@ -55416,6 +55424,33 @@ attribute vec3 tubeVert;
       const lower = parts.nose === "bill-duck" ? new Mesh(new RoundedBoxGeometry(0.2, 0.038, 0.17, 3, 0.018), smoothMaterial(pal.accent2, 0.45, 0.4)) : new Mesh(new ConeGeometry(parts.nose === "beak-penguin" ? 0.058 : 0.042, parts.nose === "beak-penguin" ? 0.18 : 0.13, 20).rotateX(Math.PI / 2), smoothMaterial(pal.accent2, 0.45, 0.4));
       lower.position.set(0, -0.02, parts.nose === "bill-duck" ? 0.08 : 0.08);
       jaw.add(lower);
+    }
+    const armKind = parts.arms;
+    const ARM = {
+      paws: { len: 0.16, r0: 0.125, r1: 0.12, tip: 0.135, out: 0.52, tipColor: pal.belly },
+      forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
+      flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
+      wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 }
+    };
+    const armSpec = ARM[armKind] ?? ARM.paws;
+    for (const side of [-1, 1]) {
+      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.1], [0, 0, side * -0.28]);
+      joint(shoulder).side = side;
+      const arm = furMesh(new CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
+      shoulder.add(arm);
+      const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 0.95), 1.1, armSpec.tipColor);
+      tip.position.set(0, -armSpec.len - armSpec.tip * 0.45, 0.01);
+      shoulder.add(tip);
+    }
+    for (const side of [-1, 1]) {
+      const cheek = surface(ctx, side * sil.cheekX * 1.02, sil.cheekY + 0.01);
+      const patch = new Mesh(
+        ball(0.082, 0.056, 0.012, 24, 14),
+        new MeshPhysicalMaterial({ color: new Color("#e8836f"), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false })
+      );
+      patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.055);
+      patch.renderOrder = 3;
+      ctx.procedural.add(patch);
     }
     for (const side of [-1, 1]) {
       const x = side * sil.legX;
@@ -55507,6 +55542,8 @@ attribute vec3 tubeVert;
       compose("earR", [0, 0, 0.45 * earMood - 0.06], [0, 0, -earSway]);
       const wag = Math.sin(t * (2.2 + 1.6 * Math.max(0, tailMood))) * (0.05 + 0.14 * Math.abs(tailMood));
       compose("tail", [0.25 * tailMood, wag, 0], [0, 0, 0]);
+      compose("armL", [0, 0, -0.18 * tailMood], [0, 0, 0.015 * Math.sin(t * 1.1)]);
+      compose("armR", [0, 0, 0.18 * tailMood], [0, 0, -0.015 * Math.sin(t * 1.1)]);
       if (ctx.pivots.jaw) {
         const j = ctx.pivots.jaw;
         const r = joint(j).rest ?? { x: 0, y: 0, z: 0 };
@@ -55542,7 +55579,7 @@ attribute vec3 tubeVert;
   // src/avatars/fluffies/three/fluffies.rig.ts
   function registerFluffiesRig() {
     registerRigProfile(FLUFFIES_FAMILY, {
-      atoms: ["sdfBody", "shellFur", "reliefEyes", "fluffies:parts", "tentacles", "reliefMouth", "accessories", "atoms", "effects", "jelly"],
+      atoms: ["sdfBody", "shellFur", "reliefEyes", "fluffies:parts", "reliefMouth", "accessories", "atoms", "effects", "jelly"],
       bodyCenterY: FLUFFIES_BODY_CENTER_Y,
       pivots: []
     });
@@ -55630,6 +55667,7 @@ attribute vec3 tubeVert;
   __export(three_exports, {
     CHUBBY_EGG: () => CHUBBY_EGG,
     FLUFFIES_ATOMS: () => FLUFFIES_ATOMS,
+    FLUFFIES_BASE_TORSO: () => FLUFFIES_BASE_TORSO,
     FLUFFIES_BODY_CENTER_Y: () => FLUFFIES_BODY_CENTER_Y,
     FLUFFIES_BODY_SHAPE: () => FLUFFIES_BODY_SHAPE,
     FLUFFIES_BODY_SHAPES: () => FLUFFIES_BODY_SHAPES,
@@ -65097,7 +65135,7 @@ vec3 jellyW(vec3 w) {
   init_plush_schema();
   init_fluffies_family();
   var FLUFFIES_FUR = {
-    length: 0.038,
+    length: 0.03,
     shells: 26,
     knit: false,
     bumpScale: 1,
@@ -65114,9 +65152,9 @@ vec3 jellyW(vec3 w) {
   var FLUFFIES_FUR_DENSITY_BOOST = 1.7;
   var FLUFFIES_PLUSH = {
     shells: 28,
-    strandDensity: 132,
+    strandDensity: 150,
     clumpScale: 13,
-    clumping: 0.62,
+    clumping: 0.72,
     taper: 0.3,
     lean: 0.65,
     wiggle: 8e-3,
@@ -65196,8 +65234,8 @@ vec3 jellyW(vec3 w) {
   init_fluffies_family();
   var FLUFFIES_EYES = {
     shape: "sphere",
-    spacing: 0.66,
-    size: 0.26,
+    spacing: 0.8,
+    size: 0.19,
     height: 0,
     depth: 0.8,
     lid: 0,
