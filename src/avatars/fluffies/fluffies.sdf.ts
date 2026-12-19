@@ -73,6 +73,12 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
   const markings = p.markings ?? [];
   const kBody = Math.max(0.02, p.blend);
   const kStub = Math.max(0.02, p.blend * 0.55);
+  // surface depth (z) of the head at a point on the face, so a bulge can be seated on it
+  const faceZAt = (yy: number, xx: number): number => {
+    const dy = (yy - p.headY) / hry;
+    const dx = xx / hrx;
+    return hrz * Math.sqrt(Math.max(0, 1 - dy * dy - dx * dx));
+  };
 
   // head: ellipsoid, with the crown softened toward a flat-ish top when `crown` > 0
   const hrx = p.headR * p.headW;
@@ -113,6 +119,27 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
       for (const side of [-1, 1]) {
         const brow = ellipsoid(x, y, z, side * p.browX, p.browY, faceZ * 0.84, p.browR, p.browR * 0.52, p.browR * 0.6);
         d = smin(d, brow, kBody * 0.55);
+      }
+    }
+    // ---- the brow shelf: fur overhanging the top of the eye, so the bead sits in the face
+    if (p.browShelfR > 0) {
+      const rz = p.browShelfR * 0.72;
+      for (const side of [-1, 1]) {
+        const cz = faceZAt(p.browY, p.browX) + p.browFront - rz;
+        let shelf = ellipsoid(x, y, z, side * p.browX, p.browY, cz, p.browShelfR * 0.95, p.browShelfR * 0.75, rz);
+        // a flat underside: the shelf ends in a lip instead of melting back into the forehead
+        shelf = smax(shelf, p.browLip - y, 0.025);
+        d = smin(d, shelf, kBody * 0.3);
+      }
+    }
+    // ---- the bridge of the snout: a ridge from between the eyes down to the nose
+    if (p.bridgeR > 0) {
+      const y0 = p.muzzleY + p.bridgeR * 1.4;
+      const y1 = p.browY - p.browShelfR * 0.5;
+      for (let i = 0; i <= 6; i++) {
+        const yy = y0 + ((y1 - y0) * i) / 6;
+        const r = p.bridgeR * (1 - 0.4 * (i / 6));
+        d = smin(d, ellipsoid(x, y, z, 0, yy, faceZAt(yy, 0) + r * 0.15, r, r * 1.15, r * 0.85), kBody * 0.45);
       }
     }
     if (p.chinR > 0) {
@@ -186,7 +213,7 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
         const d = (pos[1] - creaseY) / 0.1;
         const band = Math.exp(-d * d);
         const side = 1 - Math.min(1, Math.abs(pos[0]) / 0.6);
-        return 1 - 0.55 * band * (0.3 + 0.7 * side);
+        return 1 - 0.38 * band * (0.3 + 0.7 * side);
       },
     },
   };
