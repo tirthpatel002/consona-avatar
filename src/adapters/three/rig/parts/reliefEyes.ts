@@ -424,6 +424,9 @@ export class EyeRig {
   private gradientOn = false;
   private readonly gradCenter = new THREE.Color(1, 1, 1);
   private readonly gradEdge = new THREE.Color(0, 0, 0);
+  private readonly gradTop = new THREE.Color(0, 0, 0);
+  private gradTopOn = false;
+  private gradTopFrom = 0.25;
   private pupColInit = false;
   private readonly tmp = new THREE.Vector3();
   private readonly tmpN = new THREE.Vector3();
@@ -683,6 +686,9 @@ export class EyeRig {
     if (g) {
       this.gradCenter.set(g.center as THREE.ColorRepresentation);
       this.gradEdge.set(g.edge as THREE.ColorRepresentation);
+      this.gradTopOn = !!g.top;
+      if (g.top) this.gradTop.set(g.top as THREE.ColorRepresentation);
+      if (g.topFrom !== undefined) this.gradTopFrom = g.topFrom;
     }
   }
 
@@ -698,12 +704,26 @@ export class EyeRig {
     const a = col.array as Float32Array;
     const c = this.gradCenter;
     const e = this.gradEdge;
+    // the brow's shadow: with a `top` colour the iris darkens into its upper edge,
+    // so the bead reads as a lens set under fur rather than a flat bright disc
+    const tp = this.gradTopOn ? this.gradTop : null;
+    const from = this.gradTopFrom;
     for (let i = 0; i < n; i++) {
       const rho = Math.min(1, Math.hypot(xy[i * 2]!, xy[i * 2 + 1]!));
       const k = Math.pow(1 - rho, 0.65);
-      a[i * 3] = e.r + (c.r - e.r) * k;
-      a[i * 3 + 1] = e.g + (c.g - e.g) * k;
-      a[i * 3 + 2] = e.b + (c.b - e.b) * k;
+      let r = e.r + (c.r - e.r) * k;
+      let gr = e.g + (c.g - e.g) * k;
+      let b = e.b + (c.b - e.b) * k;
+      if (tp) {
+        const t0 = Math.max(0, Math.min(1, (xy[i * 2 + 1]! - from) / (1 - from || 1e-6)));
+        const w = t0 * t0 * (3 - 2 * t0);
+        r += (tp.r - r) * w;
+        gr += (tp.g - gr) * w;
+        b += (tp.b - b) * w;
+      }
+      a[i * 3] = r;
+      a[i * 3 + 1] = gr;
+      a[i * 3 + 2] = b;
     }
     col.needsUpdate = true;
   }

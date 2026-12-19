@@ -75,7 +75,7 @@ export interface AvatarEyesOptions {
    * Iris shading: a radial gradient from the centre of the eye to its rim,
    * written as vertex colours on the dome (a painted iris, not a flat fill).
    */
-  irisGradient?: { center: ColorLike; edge: ColorLike };
+  irisGradient?: { center: ColorLike; edge: ColorLike; top?: ColorLike; topFrom?: number };
   /**
    * Coloured (non-neutral) eye colours follow the body colour as a relative
    * hue/shade offset (default true). `false` keeps the authored colours.
@@ -83,7 +83,7 @@ export interface AvatarEyesOptions {
   tint?: boolean;
 }
 
-export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint' | 'pupilSize' | 'pupilColor' | 'irisGradient'>> & { tint: boolean; pupilSize?: number; pupilColor?: ColorLike | 'auto'; irisGradient?: { center: ColorLike; edge: ColorLike } };
+export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint' | 'pupilSize' | 'pupilColor' | 'irisGradient'>> & { tint: boolean; pupilSize?: number; pupilColor?: ColorLike | 'auto'; irisGradient?: { center: ColorLike; edge: ColorLike; top?: ColorLike; topFrom?: number } };
 
 /** Neutral eye defaults (plain round domes). Families register their own via `registerAvatarFamilyDefaults`. */
 export const DEFAULT_EYES: ResolvedEyesOptions = {
