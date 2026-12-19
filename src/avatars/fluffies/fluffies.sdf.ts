@@ -106,6 +106,27 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
       d = smin(d, m, kBody * 0.8);
     }
 
+    // ---- brow ridges, chin and eye sockets: the face is shaped, not painted
+    const faceR = Math.sqrt(Math.max(0, 1 - Math.pow((p.muzzleY - p.headY) / hry, 2)));
+    const faceZ = hrz * faceR;
+    if (p.browR > 0) {
+      for (const side of [-1, 1]) {
+        const brow = ellipsoid(x, y, z, side * p.browX, p.browY, faceZ * 0.84, p.browR, p.browR * 0.52, p.browR * 0.6);
+        d = smin(d, brow, kBody * 0.55);
+      }
+    }
+    if (p.chinR > 0) {
+      const chin = ellipsoid(x, y, z, 0, p.muzzleY - 0.17, faceZ * 0.92, p.chinR, p.chinR * 0.72, p.chinR * 0.7);
+      d = smin(d, chin, kBody * 0.6);
+    }
+    if (p.socketR > 0) {
+      for (const side of [-1, 1]) {
+        // a shallow dish: the sphere sits just outside the skin so only a cap is removed
+        const sock = ellipsoid(x, y, z, side * p.browX, p.browY - p.socketR * 0.85, faceZ * 0.98 + p.socketR * 0.42, p.socketR, p.socketR, p.socketR);
+        d = smax(d, -sock, 0.03);
+      }
+    }
+
     // ---- chubby cheeks
     if (p.cheekR > 0) {
       for (const side of [-1, 1]) {

@@ -28,7 +28,7 @@ export const FLUFFIES_EYES: ResolvedEyesOptions = {
   outlineWidth: 0.04,
   pupil: true,
   pupilStyle: 'fill',
-  pupilSize: 0.72,
+  pupilSize: 0.95,
   pupilColor: '#14100c',
   irisGradient: { center: '#e6ac44', edge: '#7d4c12' },
   tint: false,

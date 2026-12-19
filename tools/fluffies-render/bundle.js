@@ -54672,6 +54672,11 @@ attribute vec3 tubeVert;
         cheekR: 0.15,
         cheekX: 0.28,
         cheekY: 0.52,
+        browR: 0,
+        browX: 0.22,
+        browY: 0.66,
+        chinR: 0,
+        socketR: 0,
         blend: 0.18
       };
       P = (over) => ({ ...CHUBBY_EGG, ...over });
@@ -54681,9 +54686,9 @@ attribute vec3 tubeVert;
           name: "Bear",
           tagline: "Round ears, a soft snout, plush paws",
           palette: { fur: "#a4713f", belly: "#f0dcc0", accent: "#4a3423", accent2: "#d9b48f" },
-          body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08 }),
+          body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08, browR: 0.15, browX: 0.2, browY: 0.66, chinR: 0.1, socketR: 0.13, cheekR: 0.17, cheekX: 0.29 }),
           parts: { body: "chubby-egg", head: "round", ears: "round", horns: "none", crest: "none", eyes: "bead", nose: "snout", mouth: "smile", arms: "paws", feet: "paws", tail: "nub", belly: "belly" },
-          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.45 }],
+          markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1, soft: 0.75 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.6 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
           anchor: { y: 0.46, width: 0.7, height: 0.62 },
           eye: { size: 0.34, spacing: 0.54, depth: 0.8, outlineWidth: 0.14 },
@@ -54701,8 +54706,8 @@ attribute vec3 tubeVert;
           anchor: { y: 0.44, width: 0.7, height: 0.6 },
           eye: { size: 0.37, spacing: 0.5, depth: 0.8, outlineWidth: 0.14 },
           mouth: { shape: "grin", width: 0.22 },
-          furLength: 1.15,
-          droop: 4.2
+          furLength: 1.5,
+          droop: 5
         },
         penguin: {
           id: "penguin",
@@ -55038,6 +55043,24 @@ attribute vec3 tubeVert;
         const fz = hrz * face;
         const m = ellipsoid(x, y, z, 0, p.muzzleY, fz + p.muzzleR * 0.35 + p.muzzleOut, p.muzzleR * p.muzzleW, p.muzzleR * 0.82, p.muzzleR * 0.72);
         d = smin(d, m, kBody * 0.8);
+      }
+      const faceR = Math.sqrt(Math.max(0, 1 - Math.pow((p.muzzleY - p.headY) / hry, 2)));
+      const faceZ = hrz * faceR;
+      if (p.browR > 0) {
+        for (const side of [-1, 1]) {
+          const brow = ellipsoid(x, y, z, side * p.browX, p.browY, faceZ * 0.84, p.browR, p.browR * 0.52, p.browR * 0.6);
+          d = smin(d, brow, kBody * 0.55);
+        }
+      }
+      if (p.chinR > 0) {
+        const chin = ellipsoid(x, y, z, 0, p.muzzleY - 0.17, faceZ * 0.92, p.chinR, p.chinR * 0.72, p.chinR * 0.7);
+        d = smin(d, chin, kBody * 0.6);
+      }
+      if (p.socketR > 0) {
+        for (const side of [-1, 1]) {
+          const sock = ellipsoid(x, y, z, side * p.browX, p.browY - p.socketR * 0.85, faceZ * 0.98 + p.socketR * 0.42, p.socketR, p.socketR, p.socketR);
+          d = smax(d, -sock, 0.03);
+        }
       }
       if (p.cheekR > 0) {
         for (const side of [-1, 1]) {
@@ -65261,9 +65284,9 @@ vec3 jellyW(vec3 w) {
     clumpScale: 13,
     clumping: 0.72,
     taper: 0.45,
-    lean: 0.4,
+    lean: 0.8,
     wiggle: 4e-3,
-    rootShade: 0.36,
+    rootShade: 0.48,
     sheen: 0.18,
     rim: 0.22,
     mottle: 0.1,
@@ -65349,7 +65372,7 @@ vec3 jellyW(vec3 w) {
     outlineWidth: 0.04,
     pupil: true,
     pupilStyle: "fill",
-    pupilSize: 0.72,
+    pupilSize: 0.95,
     pupilColor: "#14100c",
     irisGradient: { center: "#e6ac44", edge: "#7d4c12" },
     tint: false
