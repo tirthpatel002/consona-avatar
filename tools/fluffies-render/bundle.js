@@ -54648,29 +54648,29 @@ attribute vec3 tubeVert;
       };
       CHUBBY_EGG = {
         headR: 0.5,
-        headW: 1.1,
+        headW: 1.14,
         headH: 1,
         headD: 0.98,
-        headY: 0.52,
+        headY: 0.62,
         crown: 0.18,
-        chestR: 0.4,
-        chestY: 0.02,
-        bellyR: 0.5,
-        bellyY: -0.38,
-        bottomR: 0.4,
-        bottomY: -0.66,
+        chestR: 0.46,
+        chestY: -0.12,
+        bellyR: 0.62,
+        bellyY: -0.46,
+        bottomR: 0.5,
+        bottomY: -0.7,
         torsoD: 0.94,
         legX: 0.2,
         legR: 0.15,
         legTop: -0.42,
         legBottom: -0.92,
-        muzzleY: 0.3,
+        muzzleY: 0.38,
         muzzleR: 0,
         muzzleW: 1,
         muzzleOut: 0.06,
         cheekR: 0.15,
         cheekX: 0.28,
-        cheekY: 0.44,
+        cheekY: 0.52,
         blend: 0.18
       };
       P = (over) => ({ ...CHUBBY_EGG, ...over });
@@ -54773,13 +54773,13 @@ attribute vec3 tubeVert;
       FLUFFIES_SPECIES_ORDER = ["bear", "calf", "penguin", "duck", "horse", "bird"];
       FLUFFIES_BODY_SHAPES = {
         "chubby-egg": {},
-        pear: { chestR: 0.3, chestY: 0.9, bellyR: 0.47, bellyY: 0.4, bottomR: 0.3, bottomY: 0.12 },
-        round: { chestR: 0.38, chestY: 0.78, bellyR: 0.43, bellyY: 0.44, bottomR: 0.33, bottomY: 0.16 }
+        pear: { chestR: 0.42, chestY: 0.04, bellyR: 0.58, bellyY: -0.4, bottomR: 0.46, bottomY: -0.66 },
+        round: { chestR: 0.5, chestY: 0, bellyR: 0.6, bellyY: -0.34, bottomR: 0.52, bottomY: -0.62 }
       };
       FLUFFIES_HEAD_SHAPES = {
         round: {},
         wide: { headW: 1.14, headH: 0.97, cheekR: 0.17, cheekX: 0.3 },
-        tall: { headW: 0.99, headH: 1.08, headY: 1.45 }
+        tall: { headW: 0.99, headH: 1.08, headY: 0.54 }
       };
     }
   });
@@ -55602,7 +55602,7 @@ attribute vec3 tubeVert;
       init_fluffies_family();
       init_fluffies_parts();
       ARM_LAYOUTS = {
-        paws: { length: 0.42, rootRadius: 0.115, tipRadius: 0.1, dir: [1, -0.32, 0.16], y: 0.98, spread: 0.4 },
+        paws: { length: 0.3, rootRadius: 0.145, tipRadius: 0.13, dir: [1, -0.3, 0.16], y: 0.98, spread: 0.4 },
         forelegs: { length: 0.46, rootRadius: 0.125, tipRadius: 0.105, dir: [1, -0.42, 0.12], y: 0.95, spread: 0.42 },
         flippers: { length: 0.4, rootRadius: 0.135, tipRadius: 0.06, dir: [1, -0.1, 0.06], y: 1.02, spread: 0.38 },
         wings: { length: 0.5, rootRadius: 0.1, tipRadius: 0.045, dir: [1, 0.22, 0.02], y: 1, spread: 0.36 }
@@ -65326,11 +65326,14 @@ ${e instanceof Error ? e.stack ?? "" : ""}`;
   var t0 = performance.now();
   void (async () => {
     try {
-      for (let i = 0; i < FRAMES; i++) {
+      let drawn = 0;
+      for (let i = 0; i < 24 && drawn < FRAMES; i++) {
         stage.visible = true;
         stage.camera.position.set(Math.sin(yaw) * distance, 1.62, Math.cos(yaw) * distance);
         stage.camera.lookAt(target);
+        const compiling = stage.compiling;
         stage.frame({ deltaTime: 1 / 60, time: i / 60 });
+        if (compiling === 0) drawn++;
         await raf();
         await raf();
       }

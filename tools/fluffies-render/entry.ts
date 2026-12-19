@@ -118,12 +118,17 @@ const raf = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 const t0 = performance.now();
 void (async () => {
   try {
-    for (let i = 0; i < FRAMES; i++) {
+    // draw until the shader programs have finished compiling (the stage skips a
+    // frame while they do), then one more so the still is complete
+    let drawn = 0;
+    for (let i = 0; i < 24 && drawn < FRAMES; i++) {
       // headless pages report themselves hidden, which makes the stage skip drawing
       (stage as unknown as { visible: boolean }).visible = true;
       stage.camera.position.set(Math.sin(yaw) * distance, 1.62, Math.cos(yaw) * distance);
       stage.camera.lookAt(target);
+      const compiling = (stage as unknown as { compiling: number }).compiling;
       stage.frame({ deltaTime: 1 / 60, time: i / 60 });
+      if (compiling === 0) drawn++;
       await raf();
       await raf();
     }

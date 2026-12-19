@@ -192,26 +192,26 @@ export const CHUBBY_EGG: FluffiesBodyParams = {
   headW: 1.14,
   headH: 1.0,
   headD: 0.98,
-  headY: 0.52,
+  headY: 0.62,
   crown: 0.18,
   chestR: 0.46,
-  chestY: 0.02,
+  chestY: -0.12,
   bellyR: 0.62,
-  bellyY: -0.38,
+  bellyY: -0.46,
   bottomR: 0.5,
-  bottomY: -0.66,
+  bottomY: -0.7,
   torsoD: 0.94,
   legX: 0.2,
   legR: 0.15,
   legTop: -0.42,
   legBottom: -0.92,
-  muzzleY: 0.3,
+  muzzleY: 0.38,
   muzzleR: 0,
   muzzleW: 1,
   muzzleOut: 0.06,
   cheekR: 0.15,
   cheekX: 0.28,
-  cheekY: 0.44,
+  cheekY: 0.52,
   blend: 0.18,
 };
 
@@ -335,15 +335,15 @@ export function getSpecies(id: string | undefined): FluffiesSpecies {
 /** Silhouette tweaks of the `body` slot parts (merged over the species proportions). */
 export const FLUFFIES_BODY_SHAPES: Record<string, Partial<FluffiesBodyParams>> = {
   'chubby-egg': {},
-  pear: { chestR: 0.3, chestY: 0.9, bellyR: 0.47, bellyY: 0.4, bottomR: 0.3, bottomY: 0.12 },
-  round: { chestR: 0.38, chestY: 0.78, bellyR: 0.43, bellyY: 0.44, bottomR: 0.33, bottomY: 0.16 },
+  pear: { chestR: 0.42, chestY: 0.04, bellyR: 0.58, bellyY: -0.4, bottomR: 0.46, bottomY: -0.66 },
+  round: { chestR: 0.5, chestY: 0.0, bellyR: 0.6, bellyY: -0.34, bottomR: 0.52, bottomY: -0.62 },
 };
 
 /** Silhouette tweaks of the `head` slot parts. */
 export const FLUFFIES_HEAD_SHAPES: Record<string, Partial<FluffiesBodyParams>> = {
   round: {},
   wide: { headW: 1.14, headH: 0.97, cheekR: 0.17, cheekX: 0.3 },
-  tall: { headW: 0.99, headH: 1.08, headY: 1.45 },
+  tall: { headW: 0.99, headH: 1.08, headY: 0.54 },
 };
 
 /** The effective proportions of a species with its body / head parts applied. */
