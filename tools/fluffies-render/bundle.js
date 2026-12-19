@@ -54708,7 +54708,7 @@ attribute vec3 tubeVert;
           name: "Penguin",
           tagline: "Dark coat, cream face panel, orange beak and feet",
           palette: { fur: "#3c424c", belly: "#efe4d2", accent: "#f0a02a", accent2: "#d98b1f" },
-          body: P({ headW: 1.04, headH: 1, chestR: 0.4, bellyR: 0.48, legR: 0.13, legX: 0.19, muzzleR: 0.14, muzzleY: 0.3, muzzleOut: 0.03, cheekR: 0.12, crown: 0.08 }),
+          body: P({ headW: 1.04, headH: 1, chestR: 0.4, bellyR: 0.48, legR: 0.13, legX: 0.19, muzzleR: 0.14, muzzleY: 0.3, muzzleOut: 0.03, cheekR: 0.12, crown: 0 }),
           parts: { body: "pear", head: "round", ears: "none", horns: "none", crest: "spike", eyes: "bead-big", nose: "beak-penguin", mouth: "jaw", arms: "flippers", feet: "webbed", tail: "stub", belly: "belly-face" },
           markings: [
             { at: [0, -0.34], radii: [0.34, 0.42], front: 0.05, soft: 0.2 },
@@ -55551,11 +55551,12 @@ attribute vec3 tubeVert;
       const parts = resolveParts(species, def.parts);
       const sil = silhouetteOf(species, parts.body, parts.head);
       const arm = ARM_LAYOUTS[parts.arms] ?? ARM_LAYOUTS.paws;
-      const y = sil.chestY - 0.14;
+      const spread = Math.max(arm.spread, sil.chestR + 0.04);
+      const y = sil.chestY;
       return {
         roots: [
-          { position: [arm.spread, y, 0.03], direction: [1, arm.dir[1], arm.dir[2]] },
-          { position: [-arm.spread, y, 0.03], direction: [-1, arm.dir[1], arm.dir[2]] }
+          { position: [spread, y, 0.03], direction: [1, arm.dir[1], arm.dir[2]] },
+          { position: [-spread, y, 0.03], direction: [-1, arm.dir[1], arm.dir[2]] }
         ],
         length: arm.length,
         rootRadius: arm.rootRadius,

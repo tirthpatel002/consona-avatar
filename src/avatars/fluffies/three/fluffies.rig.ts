@@ -36,11 +36,13 @@ export function registerFluffiesRig(): void {
     const parts = resolveParts(species, def.parts);
     const sil = silhouetteOf(species, parts.body, parts.head);
     const arm = ARM_LAYOUTS[parts.arms] ?? ARM_LAYOUTS.paws!;
-    const y = sil.chestY - 0.14;
+    // roots start just outside the skin, so the collision response never pushes a chain up the body
+    const spread = Math.max(arm.spread, sil.chestR + 0.04);
+    const y = sil.chestY;
     return {
       roots: [
-        { position: [arm.spread, y, 0.03], direction: [1, arm.dir[1], arm.dir[2]] },
-        { position: [-arm.spread, y, 0.03], direction: [-1, arm.dir[1], arm.dir[2]] },
+        { position: [spread, y, 0.03], direction: [1, arm.dir[1], arm.dir[2]] },
+        { position: [-spread, y, 0.03], direction: [-1, arm.dir[1], arm.dir[2]] },
       ],
       length: arm.length,
       rootRadius: arm.rootRadius,
