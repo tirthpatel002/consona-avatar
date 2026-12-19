@@ -421,6 +421,9 @@ export class EyeRig {
   private readonly pxy = new Float32Array(PUP_VERTS * 2);
   private readonly ph = new Float32Array(PUP_VERTS);
   private readonly pupCol = new THREE.Color(1, 1, 1);
+  private gradientOn = false;
+  private readonly gradCenter = new THREE.Color(1, 1, 1);
+  private readonly gradEdge = new THREE.Color(0, 0, 0);
   private pupColInit = false;
   private readonly tmp = new THREE.Vector3();
   private readonly tmpN = new THREE.Vector3();
@@ -452,6 +455,7 @@ export class EyeRig {
     this.mask = clearing;
     this.defaults = { ...DEFAULT_EYES, ...defaults };
     this.opts = { ...this.defaults };
+    this.syncIris();
     this.lay.depth.snap(this.defaults.depth);
     this.group.name = 'eyes';
     this.shapeName = this.resolve(this.defaults.shape);
@@ -460,6 +464,7 @@ export class EyeRig {
     const ei = eyeIndex(), ri = rimIndex(), pi = pupIndex();
     this.eyes = [new Eye('left', ei, ri, pi), new Eye('right', ei, ri, pi)];
     for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil, e.highlight, e.dot);
+    this.syncIris();
     this.syncMaskShape();
   }
 
@@ -492,6 +497,7 @@ export class EyeRig {
   setLayout(l: { halfSpacing: number; radius: number; y: number }, opts: AvatarEyesOptions, snap = false): void {
     const prevW = this.opts.outlineWidth;
     this.opts = { ...this.defaults, ...opts };
+    this.syncIris();
     const set = (s: Spring, v: number) => (snap ? s.snap(v) : s.set(v));
     set(this.lay.hs, l.halfSpacing);
     set(this.lay.r, l.radius);
@@ -607,9 +613,11 @@ export class EyeRig {
       eye = t(raw);
     }
     this.cA.setRGB(eye[0], eye[1], eye[2], THREE.SRGBColorSpace);
+    // with an iris gradient the vertex colours carry the colour: the material stays white
+    if (this.gradientOn) this.cA.setRGB(1, 1, 1, THREE.SRGBColorSpace);
     for (const e of this.eyes) e.material.color.copy(this.cA);
-    // pupil = opposite of the eye colour (black ↔ white), eased so colour changes never jump
-    const pc = contrastEyeColor(eye);
+    // pupil: an explicit colour wins; otherwise the opposite of the eye colour (black ↔ white)
+    const pc = this.opts.pupilColor && this.opts.pupilColor !== 'auto' ? colorToRgb(this.opts.pupilColor) : contrastEyeColor(eye);
     this.cA.setRGB(pc[0], pc[1], pc[2], THREE.SRGBColorSpace);
     if (!this.pupColInit) this.pupCol.copy(this.cA);
     else this.pupCol.lerp(this.cA, 1 - Math.exp(-14 * Math.max(0, f.dt)));
@@ -663,6 +671,43 @@ export class EyeRig {
     F.cv = lim(F.cv);
   }
 
+  /** Turn the iris gradient on/off from the options (vertex colours on the dome). */
+  private syncIris(): void {
+    const g = this.opts.irisGradient;
+    this.gradientOn = !!g;
+    // called from the constructor too, before the eyes exist
+    for (const e of this.eyes ?? []) {
+      e.material.vertexColors = !!g;
+      e.material.needsUpdate = true;
+    }
+    if (g) {
+      this.gradCenter.set(g.center as THREE.ColorRepresentation);
+      this.gradEdge.set(g.edge as THREE.ColorRepresentation);
+    }
+  }
+
+  /** Iris gradient as vertex colours: lighter at the centre, darker into the rim. */
+  private paintIris(g: THREE.BufferGeometry): void {
+    const xy = this.tpl.exy;
+    const n = xy.length / 2;
+    let col = g.getAttribute('color') as THREE.BufferAttribute | undefined;
+    if (!col || col.count !== n) {
+      col = new THREE.BufferAttribute(new Float32Array(n * 3), 3);
+      g.setAttribute('color', col);
+    }
+    const a = col.array as Float32Array;
+    const c = this.gradCenter;
+    const e = this.gradEdge;
+    for (let i = 0; i < n; i++) {
+      const rho = Math.min(1, Math.hypot(xy[i * 2]!, xy[i * 2 + 1]!));
+      const k = Math.pow(1 - rho, 0.65);
+      a[i * 3] = e.r + (c.r - e.r) * k;
+      a[i * 3 + 1] = e.g + (c.g - e.g) * k;
+      a[i * 3 + 2] = e.b + (c.b - e.b) * k;
+    }
+    col.needsUpdate = true;
+  }
+
   /** Write the posed, surface-conforming relief + outline into the persistent buffers. */
   private build(e: Eye, r: number, depth: number, minRelief: number, blink: number, pup: { inner: number; outer: number } | null = null): void {
     const F = e.frame;
@@ -688,6 +733,7 @@ export class EyeRig {
       g.computeBoundingSphere();
     };
     write(e.mesh.geometry, this.tpl.exy, this.tpl.eh, 0);
+    if (this.gradientOn) this.paintIris(e.mesh.geometry);
     posLid(this.tpl, this.rimTpl, blink);
     write(e.rim.geometry, this.rimTpl.rxy, this.rimTpl.rh, 0.002 * r);
     // painted catchlights ride the dome: a big soft one upper-left, a small bright dot lower-right

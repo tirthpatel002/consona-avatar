@@ -117,6 +117,11 @@ export function createFluffiesField(input: FluffiesFieldInput): FluffiesField {
     // ---- one skin
     d = smin(d, torso, kBody);
 
+    // ---- the head sits ON the shoulders: a soft crease round the neck
+    const neckY = p.headY - hry * 0.82;
+    const ring = Math.hypot(Math.hypot(x, y - neckY) - p.chestR * 0.78, z) - 0.032;
+    d = smax(d, -ring, 0.06);
+
     // ---- flat sole
     d = smax(d, floor - y, 0.04);
     return d;

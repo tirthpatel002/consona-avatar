@@ -18,17 +18,19 @@ import { FLUFFIES_FAMILIES, FLUFFIES_FAMILY } from './fluffies.family.ts';
 /** Amber bead: round, glossy, dark pupil, a thick dark rim. */
 export const FLUFFIES_EYES: ResolvedEyesOptions = {
   shape: 'sphere',
-  spacing: 0.8,
+  spacing: 0.64,
   size: 0.19,
   height: 0,
   depth: 0.45,
   lid: 0,
-  color: '#c8862a',
+  color: '#a86a1c',
   outline: '#6b4620',
   outlineWidth: 0.04,
   pupil: true,
   pupilStyle: 'fill',
-  pupilSize: 0.66,
+  pupilSize: 0.72,
+  pupilColor: '#14100c',
+  irisGradient: { center: '#e6ac44', edge: '#7d4c12' },
   tint: false,
 };
 

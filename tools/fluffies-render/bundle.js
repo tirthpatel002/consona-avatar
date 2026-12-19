@@ -55046,6 +55046,9 @@ attribute vec3 tubeVert;
         }
       }
       d = smin(d, torso, kBody);
+      const neckY = p.headY - hry * 0.82;
+      const ring = Math.hypot(Math.hypot(x, y - neckY) - p.chestR * 0.78, z) - 0.032;
+      d = smax(d, -ring, 0.06);
       d = smax(d, floor - y, 0.04);
       return d;
     };
@@ -59530,6 +59533,9 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     pxy = new Float32Array(PUP_VERTS * 2);
     ph = new Float32Array(PUP_VERTS);
     pupCol = new Color(1, 1, 1);
+    gradientOn = false;
+    gradCenter = new Color(1, 1, 1);
+    gradEdge = new Color(0, 0, 0);
     pupColInit = false;
     tmp = new Vector3();
     tmpN = new Vector3();
@@ -59560,6 +59566,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       this.mask = clearing;
       this.defaults = { ...DEFAULT_EYES, ...defaults };
       this.opts = { ...this.defaults };
+      this.syncIris();
       this.lay.depth.snap(this.defaults.depth);
       this.group.name = "eyes";
       this.shapeName = this.resolve(this.defaults.shape);
@@ -59568,6 +59575,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       const ei = eyeIndex(), ri = rimIndex(), pi = pupIndex();
       this.eyes = [new Eye("left", ei, ri, pi), new Eye("right", ei, ri, pi)];
       for (const e of this.eyes) this.group.add(e.rim, e.mesh, e.pupil, e.highlight, e.dot);
+      this.syncIris();
       this.syncMaskShape();
     }
     get shape() {
@@ -59594,6 +59602,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     setLayout(l, opts, snap = false) {
       const prevW = this.opts.outlineWidth;
       this.opts = { ...this.defaults, ...opts };
+      this.syncIris();
       const set2 = (s, v) => snap ? s.snap(v) : s.set(v);
       set2(this.lay.hs, l.halfSpacing);
       set2(this.lay.r, l.radius);
@@ -59696,8 +59705,9 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
         eye2 = t(raw);
       }
       this.cA.setRGB(eye2[0], eye2[1], eye2[2], SRGBColorSpace);
+      if (this.gradientOn) this.cA.setRGB(1, 1, 1, SRGBColorSpace);
       for (const e of this.eyes) e.material.color.copy(this.cA);
-      const pc = contrastEyeColor(eye2);
+      const pc = this.opts.pupilColor && this.opts.pupilColor !== "auto" ? colorToRgb(this.opts.pupilColor) : contrastEyeColor(eye2);
       this.cA.setRGB(pc[0], pc[1], pc[2], SRGBColorSpace);
       if (!this.pupColInit) this.pupCol.copy(this.cA);
       else this.pupCol.lerp(this.cA, 1 - Math.exp(-14 * Math.max(0, f.dt)));
@@ -59748,6 +59758,40 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       F.cu = lim(F.cu);
       F.cv = lim(F.cv);
     }
+    /** Turn the iris gradient on/off from the options (vertex colours on the dome). */
+    syncIris() {
+      const g = this.opts.irisGradient;
+      this.gradientOn = !!g;
+      for (const e of this.eyes ?? []) {
+        e.material.vertexColors = !!g;
+        e.material.needsUpdate = true;
+      }
+      if (g) {
+        this.gradCenter.set(g.center);
+        this.gradEdge.set(g.edge);
+      }
+    }
+    /** Iris gradient as vertex colours: lighter at the centre, darker into the rim. */
+    paintIris(g) {
+      const xy = this.tpl.exy;
+      const n = xy.length / 2;
+      let col = g.getAttribute("color");
+      if (!col || col.count !== n) {
+        col = new BufferAttribute(new Float32Array(n * 3), 3);
+        g.setAttribute("color", col);
+      }
+      const a = col.array;
+      const c = this.gradCenter;
+      const e = this.gradEdge;
+      for (let i = 0; i < n; i++) {
+        const rho = Math.min(1, Math.hypot(xy[i * 2], xy[i * 2 + 1]));
+        const k = Math.pow(1 - rho, 0.65);
+        a[i * 3] = e.r + (c.r - e.r) * k;
+        a[i * 3 + 1] = e.g + (c.g - e.g) * k;
+        a[i * 3 + 2] = e.b + (c.b - e.b) * k;
+      }
+      col.needsUpdate = true;
+    }
     /** Write the posed, surface-conforming relief + outline into the persistent buffers. */
     build(e, r, depth, minRelief, blink, pup = null) {
       const F = e.frame;
@@ -59773,6 +59817,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
         g.computeBoundingSphere();
       };
       write(e.mesh.geometry, this.tpl.exy, this.tpl.eh, 0);
+      if (this.gradientOn) this.paintIris(e.mesh.geometry);
       posLid(this.tpl, this.rimTpl, blink);
       write(e.rim.geometry, this.rimTpl.rxy, this.rimTpl.rh, 2e-3 * r);
       const paint = (g, cu, cv, rad) => {
@@ -65294,17 +65339,19 @@ vec3 jellyW(vec3 w) {
   init_fluffies_family();
   var FLUFFIES_EYES = {
     shape: "sphere",
-    spacing: 0.8,
+    spacing: 0.64,
     size: 0.19,
     height: 0,
     depth: 0.45,
     lid: 0,
-    color: "#c8862a",
+    color: "#a86a1c",
     outline: "#6b4620",
     outlineWidth: 0.04,
     pupil: true,
     pupilStyle: "fill",
-    pupilSize: 0.66,
+    pupilSize: 0.72,
+    pupilColor: "#14100c",
+    irisGradient: { center: "#e6ac44", edge: "#7d4c12" },
     tint: false
   };
   var FLUFFIES_JELLY = { stiffness: 118, damping: 0.2, amount: 0.95, idle: 0.34, poke: 1.05 };

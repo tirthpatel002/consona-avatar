@@ -67,13 +67,23 @@ export interface AvatarEyesOptions {
   /** Pupil size as a multiplier of the default cap (default 1; below 1 = a smaller pupil, more iris). */
   pupilSize?: number;
   /**
+   * Pupil colour, or 'auto' (default) = the colour opposite the eye colour
+   * (black ↔ white). An explicit colour lets a dark iris keep a dark pupil.
+   */
+  pupilColor?: ColorLike | 'auto';
+  /**
+   * Iris shading: a radial gradient from the centre of the eye to its rim,
+   * written as vertex colours on the dome (a painted iris, not a flat fill).
+   */
+  irisGradient?: { center: ColorLike; edge: ColorLike };
+  /**
    * Coloured (non-neutral) eye colours follow the body colour as a relative
    * hue/shade offset (default true). `false` keeps the authored colours.
    */
   tint?: boolean;
 }
 
-export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint' | 'pupilSize'>> & { tint: boolean; pupilSize?: number };
+export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint' | 'pupilSize' | 'pupilColor' | 'irisGradient'>> & { tint: boolean; pupilSize?: number; pupilColor?: ColorLike | 'auto'; irisGradient?: { center: ColorLike; edge: ColorLike } };
 
 /** Neutral eye defaults (plain round domes). Families register their own via `registerAvatarFamilyDefaults`. */
 export const DEFAULT_EYES: ResolvedEyesOptions = {
