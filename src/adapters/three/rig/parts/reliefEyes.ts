@@ -520,6 +520,12 @@ export class EyeRig {
     this.colours(f);
     const pa = Math.max(0, Math.min(1, this.lay.pup.x));
     const pr = pupilRadii(pa, this.lay.pupEdge.x, this.prOut);
+    // pupil size multiplier (family look: how much iris shows around the cap)
+    const ps = this.opts.pupilSize ?? 1;
+    if (ps !== 1) {
+      pr.outer *= ps;
+      pr.inner *= ps;
+    }
     const ext = this.tpl.info.extent;
     if (resample) this.geoVersion++;
     for (const e of this.eyes) {

@@ -64,6 +64,8 @@ export interface AvatarEyesOptions {
   pupil?: boolean;
   /** 'fill' (default) = a smaller same-shape cap on the dome; 'edge' = a crisp ring tracing the shape. */
   pupilStyle?: 'fill' | 'edge';
+  /** Pupil size as a multiplier of the default cap (default 1; below 1 = a smaller pupil, more iris). */
+  pupilSize?: number;
   /**
    * Coloured (non-neutral) eye colours follow the body colour as a relative
    * hue/shade offset (default true). `false` keeps the authored colours.
@@ -71,7 +73,7 @@ export interface AvatarEyesOptions {
   tint?: boolean;
 }
 
-export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint'>> & { tint: boolean };
+export type ResolvedEyesOptions = Required<Omit<AvatarEyesOptions, 'tint' | 'pupilSize'>> & { tint: boolean; pupilSize?: number };
 
 /** Neutral eye defaults (plain round domes). Families register their own via `registerAvatarFamilyDefaults`. */
 export const DEFAULT_EYES: ResolvedEyesOptions = {

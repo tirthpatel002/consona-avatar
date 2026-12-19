@@ -59611,6 +59611,11 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       this.colours(f);
       const pa = Math.max(0, Math.min(1, this.lay.pup.x));
       const pr = pupilRadii(pa, this.lay.pupEdge.x, this.prOut);
+      const ps = this.opts.pupilSize ?? 1;
+      if (ps !== 1) {
+        pr.outer *= ps;
+        pr.inner *= ps;
+      }
       const ext = this.tpl.info.extent;
       if (resample) this.geoVersion++;
       for (const e of this.eyes) {
@@ -65244,6 +65249,7 @@ vec3 jellyW(vec3 w) {
     outlineWidth: 0.04,
     pupil: true,
     pupilStyle: "fill",
+    pupilSize: 0.66,
     tint: false
   };
   var FLUFFIES_JELLY = { stiffness: 118, damping: 0.2, amount: 0.95, idle: 0.34, poke: 1.05 };
