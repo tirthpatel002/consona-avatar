@@ -54695,7 +54695,7 @@ attribute vec3 tubeVert;
           markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1, soft: 0.75 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.6 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
           anchor: { y: 0.46, width: 0.7, height: 0.62 },
-          eye: { size: 0.34, spacing: 0.54, depth: 0.5, outlineWidth: 0.14 },
+          eye: { size: 0.34, spacing: 0.54, depth: 0.25, outlineWidth: 0.14 },
           mouth: { shape: "smile", width: 0.16 }
         },
         calf: {
@@ -55487,7 +55487,7 @@ attribute vec3 tubeVert;
     };
     const armSpec = ARM[armKind] ?? ARM.paws;
     for (const side of [-1, 1]) {
-      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.02, 0.2], [0, 0, side * -0.06]);
+      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.14, 0.2], [0, 0, side * -0.06]);
       joint(shoulder).side = side;
       const bend = side * 0.02;
       const upperLen = armSpec.len * 0.58;
@@ -65335,7 +65335,7 @@ vec3 jellyW(vec3 w) {
   init_plush_schema();
   init_fluffies_family();
   var FLUFFIES_FUR = {
-    length: 0.03,
+    length: 0.05,
     shells: 26,
     knit: false,
     bumpScale: 1,
@@ -65348,15 +65348,15 @@ vec3 jellyW(vec3 w) {
     droop: 2.2,
     regions: []
   };
-  var FLUFFIES_FUR_LENGTH_BOOST = 1.1;
+  var FLUFFIES_FUR_LENGTH_BOOST = 1.3;
   var FLUFFIES_FUR_DENSITY_BOOST = 1.7;
   var FLUFFIES_PLUSH = {
     shells: 32,
-    strandDensity: 150,
-    clumpScale: 13,
+    strandDensity: 120,
+    clumpScale: 6.5,
     clumping: 0.72,
-    taper: 0.45,
-    lean: 0.8,
+    taper: 0.35,
+    lean: 1.5,
     wiggle: 4e-3,
     rootShade: 0.48,
     sheen: 0.18,
@@ -65450,7 +65450,7 @@ vec3 jellyW(vec3 w) {
     tint: false
   };
   var FLUFFIES_JELLY = { stiffness: 118, damping: 0.2, amount: 0.95, idle: 0.34, poke: 1.05 };
-  var FLUFFIES_MOUTH = { shape: "grin", width: 0.2, curve: 1, open: 0.12, color: "auto", height: -0.24 };
+  var FLUFFIES_MOUTH = { shape: "grin", width: 0.2, curve: 1, open: 0, color: "auto", height: -0.24 };
   var done2 = false;
   function installFluffiesDefaults() {
     if (done2) return;

@@ -264,7 +264,7 @@ export const FLUFFIES_SPECIES: Record<string, FluffiesSpecies> = {
     markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1, soft: 0.75 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.6 }],
     shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
     anchor: { y: 0.46, width: 0.7, height: 0.62 },
-    eye: { size: 0.34, spacing: 0.54, depth: 0.5, outlineWidth: 0.14 },
+    eye: { size: 0.34, spacing: 0.54, depth: 0.25, outlineWidth: 0.14 },
     mouth: { shape: 'smile', width: 0.16 },
   },
   calf: {

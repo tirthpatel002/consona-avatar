@@ -38,7 +38,7 @@ export const FLUFFIES_EYES: ResolvedEyesOptions = {
 export const FLUFFIES_JELLY: Required<AvatarJellyOptions> = { stiffness: 118, damping: 0.2, amount: 0.95, idle: 0.34, poke: 1.05 };
 
 /** Mouth: a soft line under the eyes, opening to talk. */
-export const FLUFFIES_MOUTH: ResolvedMouthOptions = { shape: 'grin', width: 0.2, curve: 1, open: 0.12, color: 'auto', height: -0.24 };
+export const FLUFFIES_MOUTH: ResolvedMouthOptions = { shape: 'grin', width: 0.2, curve: 1, open: 0, color: 'auto', height: -0.24 };
 
 let done = false;
 /** Register the family's eye / jelly / mouth defaults (idempotent). */

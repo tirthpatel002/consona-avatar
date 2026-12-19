@@ -234,7 +234,7 @@ function buildParts(ctx: RigBuildContext): void {
   const armSpec = ARM[armKind as keyof typeof ARM] ?? ARM.paws;
 
   for (const side of [-1, 1] as const) {
-    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.02, 0.2], [0, 0, side * -0.06]);
+    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.14, 0.2], [0, 0, side * -0.06]);
     joint(shoulder).side = side;
     // a plush arm that hangs with a bend: thick at the shoulder, tapering to a rounded paw
     // two capsule segments with a bend at the elbow: a hanging arm with a paw
