@@ -15,7 +15,7 @@
       __defProp(target2, name, { get: all[name], enumerable: true });
   };
 
-  // node_modules/three/build/three.core.js
+  // ../../node_modules/three/build/three.core.js
   function arrayNeedsUint32(array) {
     for (let i = array.length - 1; i >= 0; --i) {
       if (array[i] >= 65535) return true;
@@ -1681,7 +1681,7 @@
   }
   var REVISION, MOUSE, TOUCH, CullFaceNone, CullFaceBack, CullFaceFront, CullFaceFrontBack, BasicShadowMap, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, MaterialBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, AttachedBindMode, DetachedBindMode, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, CubeUVReflectionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipMapNearestFilter, NearestMipmapLinearFilter, NearestMipMapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipMapNearestFilter, LinearMipmapLinearFilter, LinearMipMapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, LoopOnce, LoopRepeat, LoopPingPong, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, NormalAnimationBlendMode, AdditiveAnimationBlendMode, TrianglesDrawMode, TriangleStripDrawMode, TriangleFanDrawMode, BasicDepthPacking, RGBADepthPacking, RGBDepthPacking, RGDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, NoNormalPacking, NormalRGPacking, NormalGAPacking, ZeroStencilOp, KeepStencilOp, ReplaceStencilOp, IncrementStencilOp, DecrementStencilOp, IncrementWrapStencilOp, DecrementWrapStencilOp, InvertStencilOp, NeverStencilFunc, LessStencilFunc, EqualStencilFunc, LessEqualStencilFunc, GreaterStencilFunc, NotEqualStencilFunc, GreaterEqualStencilFunc, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, DynamicDrawUsage, StreamDrawUsage, StaticReadUsage, DynamicReadUsage, StreamReadUsage, StaticCopyUsage, DynamicCopyUsage, StreamCopyUsage, GLSL1, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, TimestampQuery, InterpolationSamplingType, InterpolationSamplingMode, Compatibility, RenderObjectRefreshType, TYPED_ARRAYS, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, Source, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, WebGLArrayRenderTarget, Data3DTexture, WebGL3DRenderTarget, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, FogExp2, Fog, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _tables, DataUtils, _vector$a, _vector2$1, _id$2, BufferAttribute, Int8BufferAttribute, Uint8BufferAttribute, Uint8ClampedBufferAttribute, Int16BufferAttribute, Uint16BufferAttribute, Int32BufferAttribute, Uint32BufferAttribute, Float16BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _v1$2, _v2$1, LOD, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, _baseVector, _skinIndex, _skinWeight, _vector4, _matrix4, _vertex, _sphere$5, _inverseMatrix$2, _ray$2, SkinnedMesh, Bone, DataTexture, _offsetMatrix, _identityMatrix, Skeleton, InstancedBufferAttribute, _instanceLocalMatrix, _instanceWorldMatrix, _instanceIntersects, _box3, _identity, _mesh$1, _sphere$4, InstancedMesh, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, MultiDrawRenderList, _matrix$1, _whiteColor, _frustum, _frustumArray, _box$1, _sphere$2, _vector$5, _forward$1, _temp, _renderList, _mesh, _batchIntersects, BatchedMesh, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, _start, _end, LineSegments, LineLoop, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, VideoTexture, VideoFrameTexture, FramebufferTexture, CompressedTexture, CompressedArrayTexture, CompressedCubeTexture, CubeTexture, CanvasTexture, HTMLTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, CapsuleGeometry, CircleGeometry, CylinderGeometry, ConeGeometry, PolyhedronGeometry, DodecahedronGeometry, _v0, _v1$1, _normal, _triangle, EdgesGeometry, Curve, EllipseCurve, ArcCurve, tmp, tmp2, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, LatheGeometry, OctahedronGeometry, PlaneGeometry, RingGeometry, ShapeGeometry, SphereGeometry, TetrahedronGeometry, TorusGeometry, TorusKnotGeometry, TubeGeometry, WireframeGeometry, Geometries, ShadowMaterial, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshPhysicalMaterial, MeshPhongMaterial, MeshToonMaterial, MeshNormalMaterial, MeshLambertMaterial, MeshDepthMaterial, MeshDistanceMaterial, MeshMatcapMaterial, LineDashedMaterial, AnimationUtils, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, AnimationClip, Cache, LoadingManager, DefaultLoadingManager, Loader, loading, HttpError, FileLoader, AnimationLoader, CompressedTextureLoader, _loading, ImageLoader, CubeTextureLoader, DataTextureLoader, TextureLoader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, SpotLightShadow, SpotLight, PointLightShadow, PointLight, OrthographicCamera, DirectionalLightShadow, DirectionalLight, AmbientLight, RectAreaLight, SphericalHarmonics3, LightProbe, _customMaterials, MaterialLoader, LoaderUtils, InstancedBufferGeometry, BufferGeometryLoader, _customGeometries, ObjectLoader, TEXTURE_MAPPING, TEXTURE_WRAPPING, TEXTURE_FILTER, _errorMap, ImageBitmapLoader, _context, AudioContext, AudioLoader, _eyeRight, _eyeLeft, _projectionMatrix, StereoCamera, fov, aspect, CubeCamera, ArrayCamera, Timer, _position$1, _quaternion$1, _scale$1, _forward, _up, AudioListener, Audio, _position, _quaternion, _scale, _orientation, PositionalAudio, AudioAnalyser, PropertyMixer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, AnimationObjectGroup, AnimationAction, _controlInterpolantsResultBuffer, AnimationMixer, RenderTarget3D, Uniform, _id, UniformsGroup, InstancedInterleavedBuffer, GLBufferAttribute, _matrix, Raycaster, Clock, Spherical, Cylindrical, Matrix2, _vector$4, Box2, _startP, _startEnd, _d1, _d2, _r, _c1, _c2, Line3, _vector$3, SpotLightHelper, _vector$2, _boneMatrix, _matrixWorldInv, SkeletonHelper, PointLightHelper, _vector$1, _color1, _color2, HemisphereLightHelper, GridHelper, PolarGridHelper, _v1, _v2, _v3, DirectionalLightHelper, _vector, _camera, CameraHelper, _box, BoxHelper, Box3Helper, PlaneHelper, _axis, _lineGeometry, _coneGeometry, ArrowHelper, AxesHelper, ShapePath, Controls, TextureUtils;
   var init_three_core = __esm({
-    "node_modules/three/build/three.core.js"() {
+    "../../node_modules/three/build/three.core.js"() {
       REVISION = "186";
       MOUSE = { LEFT: 0, MIDDLE: 1, RIGHT: 2, ROTATE: 0, DOLLY: 1, PAN: 2 };
       TOUCH = { ROTATE: 0, PAN: 1, DOLLY_PAN: 2, DOLLY_ROTATE: 3 };
@@ -31996,7 +31996,7 @@
     }
   });
 
-  // node_modules/three/build/three.module.js
+  // ../../node_modules/three/build/three.module.js
   var three_module_exports = {};
   __export(three_module_exports, {
     ACESFilmicToneMapping: () => ACESFilmicToneMapping,
@@ -39709,7 +39709,7 @@
   }
   var alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, cube_uv_reflection_fragment, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, lightprobes_pars_fragment, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphinstance_vertex, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, _m1$12, _m$1, LOD_MIN, EXTRA_LODS, BLUR_SAMPLES, GGX_SAMPLES, _flatCamera, _clearColor, _oldTarget, _oldActiveCubeFace, _oldActiveMipmapLevel, _oldXrEnabled, _origin, _direction, PMREMGenerator, WebGLCubeRenderTarget, toneMappingMap, emptyTexture, emptyShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, _m0, toneMappingFunctions, _v02, includePattern, shaderChunkMap, unrollLoopPattern, shadowMapTypeDefines, envMapTypeDefines, envMapModeDefines, envMapBlendingDefines, _id2, WebGLShaderCache, WebGLShaderStage, nextVersion, vertex, fragment, _cubeDirections, _cubeUps, _projScreenMatrix2, _lightPositionWorld2, _lookTarget2, _occlusion_vertex, _occlusion_fragment, WebXRDepthSensing, WebXRManager, _m12, _m, DATA, lut, WebGLRenderer;
   var init_three_module = __esm({
-    "node_modules/three/build/three.module.js"() {
+    "../../node_modules/three/build/three.module.js"() {
       init_three_core();
       init_three_core();
       alphahash_fragment = "#ifdef USE_ALPHAHASH\n	if ( diffuseColor.a < getAlphaHashThreshold( vPosition ) ) discard;\n#endif";
@@ -43948,10 +43948,10 @@ void main() {
     }
   });
 
-  // src/core/math/hypot.ts
+  // ../../src/core/math/hypot.ts
   var hypot2, hypot3, hypot4;
   var init_hypot = __esm({
-    "src/core/math/hypot.ts"() {
+    "../../src/core/math/hypot.ts"() {
       "use strict";
       hypot2 = (x, y) => Math.sqrt(x * x + y * y);
       hypot3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
@@ -43959,10 +43959,10 @@ void main() {
     }
   });
 
-  // src/core/registry/ScopedRegistry.ts
+  // ../../src/core/registry/ScopedRegistry.ts
   var GLOBAL_SCOPE, scopedKey, ScopedRegistry;
   var init_ScopedRegistry = __esm({
-    "src/core/registry/ScopedRegistry.ts"() {
+    "../../src/core/registry/ScopedRegistry.ts"() {
       "use strict";
       GLOBAL_SCOPE = "*";
       scopedKey = (scope, name) => `${scope ?? GLOBAL_SCOPE}:${name}`;
@@ -44011,7 +44011,7 @@ void main() {
     }
   });
 
-  // src/core/math/Interpolation.ts
+  // ../../src/core/math/Interpolation.ts
   function lerp2(from, to, t) {
     const clampedT = Math.max(0, Math.min(1, t));
     return from + (to - from) * clampedT;
@@ -44032,7 +44032,7 @@ void main() {
   }
   var Easing;
   var init_Interpolation = __esm({
-    "src/core/math/Interpolation.ts"() {
+    "../../src/core/math/Interpolation.ts"() {
       "use strict";
       Easing = {
         linear: (t) => t,
@@ -44054,7 +44054,7 @@ void main() {
     }
   });
 
-  // src/core/animation/behaviors.ts
+  // ../../src/core/animation/behaviors.ts
   function registerBehavior(behavior, family) {
     registry.set(behavior.name, behavior, family);
   }
@@ -44069,7 +44069,7 @@ void main() {
   }
   var registry, avatarEase, AVATAR_EASINGS;
   var init_behaviors = __esm({
-    "src/core/animation/behaviors.ts"() {
+    "../../src/core/animation/behaviors.ts"() {
       "use strict";
       init_hypot();
       init_ScopedRegistry();
@@ -44088,7 +44088,7 @@ void main() {
     }
   });
 
-  // src/core/channel/channel.ts
+  // ../../src/core/channel/channel.ts
   function registerChannel(spec, family) {
     registry3.set(spec.id, spec, family);
   }
@@ -44097,7 +44097,7 @@ void main() {
   }
   var VALENCE_CHANNEL, ENERGY_CHANNEL, CORE_CHANNELS, CHANNEL_VALENCE, registry3, sinePulse, clamp3, ChannelSlot, ChannelBank;
   var init_channel = __esm({
-    "src/core/channel/channel.ts"() {
+    "../../src/core/channel/channel.ts"() {
       "use strict";
       init_ScopedRegistry();
       VALENCE_CHANNEL = { id: "valence", label: "Valence", description: "How it feels: \u22121 low \u2026 +1 bright (tints colour and glow)", min: -1, max: 1, settle: 4 };
@@ -44296,7 +44296,7 @@ void main() {
     }
   });
 
-  // src/core/preset/presets.ts
+  // ../../src/core/preset/presets.ts
   function registerPreset(family, id, spec) {
     presets.set(id, { ...spec, id, family: family ?? void 0 }, family ?? void 0);
   }
@@ -44319,7 +44319,7 @@ void main() {
   }
   var PRESET_BLINK_RATE, presets, rebuild;
   var init_presets = __esm({
-    "src/core/preset/presets.ts"() {
+    "../../src/core/preset/presets.ts"() {
       "use strict";
       init_ScopedRegistry();
       PRESET_BLINK_RATE = "blink.rate";
@@ -44329,10 +44329,10 @@ void main() {
     }
   });
 
-  // src/core/math/Vector2D.ts
+  // ../../src/core/math/Vector2D.ts
   var Vector2D;
   var init_Vector2D = __esm({
-    "src/core/math/Vector2D.ts"() {
+    "../../src/core/math/Vector2D.ts"() {
       "use strict";
       Vector2D = class _Vector2D {
         x;
@@ -44465,7 +44465,7 @@ void main() {
     }
   });
 
-  // src/core/math/Spring.ts
+  // ../../src/core/math/Spring.ts
   function coefficientModel(cfg) {
     return { stiffness: cfg.stiffness, damping: cfg.damping, mode: "coefficient", mass: cfg.mass ?? 1, maxDt: 0.064, subStep: 2e-3, snapPrecision: cfg.precision ?? 5e-4 };
   }
@@ -44527,7 +44527,7 @@ void main() {
   }
   var DEFAULT_GAZE_SPRING, PROP_SPRING, COLOR_SPRING, SLOW_PROP_SPRING, POP_SPRING, VectorSpring, sx, sv, st, sm, Spring, Spring2D, Spring1D;
   var init_Spring = __esm({
-    "src/core/math/Spring.ts"() {
+    "../../src/core/math/Spring.ts"() {
       "use strict";
       init_Vector2D();
       DEFAULT_GAZE_SPRING = {
@@ -44742,10 +44742,10 @@ void main() {
     }
   });
 
-  // src/core/controllers/PointerObserver.ts
+  // ../../src/core/controllers/PointerObserver.ts
   var PointerObserver;
   var init_PointerObserver = __esm({
-    "src/core/controllers/PointerObserver.ts"() {
+    "../../src/core/controllers/PointerObserver.ts"() {
       "use strict";
       init_Vector2D();
       PointerObserver = class {
@@ -44833,7 +44833,7 @@ void main() {
     }
   });
 
-  // src/core/controllers/gaze.ts
+  // ../../src/core/controllers/gaze.ts
   function clampToDisc(x, y, r = 1) {
     const m = hypot2(x, y);
     return m > r ? { x: x / m * r, y: y / m * r } : { x, y };
@@ -44868,7 +44868,7 @@ void main() {
   }
   var DEFAULT_GAZE, GAZE_LAYER_SPRINGS, GazeController;
   var init_gaze = __esm({
-    "src/core/controllers/gaze.ts"() {
+    "../../src/core/controllers/gaze.ts"() {
       "use strict";
       init_hypot();
       init_Spring();
@@ -45163,7 +45163,7 @@ void main() {
     }
   });
 
-  // src/core/plugins/features.ts
+  // ../../src/core/plugins/features.ts
   function registerAvatarFeature(feature) {
     features.set(feature.id, feature);
   }
@@ -45172,13 +45172,13 @@ void main() {
   }
   var features;
   var init_features = __esm({
-    "src/core/plugins/features.ts"() {
+    "../../src/core/plugins/features.ts"() {
       "use strict";
       features = /* @__PURE__ */ new Map();
     }
   });
 
-  // src/core/registry/options.ts
+  // ../../src/core/registry/options.ts
   function registerAvatarOption(kind, name) {
     let set2 = options.get(kind);
     if (!set2) options.set(kind, set2 = /* @__PURE__ */ new Set());
@@ -45189,13 +45189,13 @@ void main() {
   }
   var options;
   var init_options = __esm({
-    "src/core/registry/options.ts"() {
+    "../../src/core/registry/options.ts"() {
       "use strict";
       options = /* @__PURE__ */ new Map();
     }
   });
 
-  // src/core/face/eyes.ts
+  // ../../src/core/face/eyes.ts
   function sdfBounds(sdf) {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const n = 400;
@@ -45396,7 +45396,7 @@ void main() {
   }
   var DEFAULT_ANCHOR, DEFAULT_EYES, shapes, reliefOf, len, defaultShapesInstalled, NEUTRAL_EYE, eye, both, poses, defaultPosesInstalled, KEYS;
   var init_eyes = __esm({
-    "src/core/face/eyes.ts"() {
+    "../../src/core/face/eyes.ts"() {
       "use strict";
       init_hypot();
       init_options();
@@ -45431,7 +45431,7 @@ void main() {
     }
   });
 
-  // src/core/define/familyDefaults.ts
+  // ../../src/core/define/familyDefaults.ts
   function registerAvatarFamilyDefaults(family, defaults) {
     registry4.set("defaults", { ...registry4.get("defaults", family), ...defaults }, family);
   }
@@ -45440,14 +45440,14 @@ void main() {
   }
   var registry4;
   var init_familyDefaults = __esm({
-    "src/core/define/familyDefaults.ts"() {
+    "../../src/core/define/familyDefaults.ts"() {
       "use strict";
       init_ScopedRegistry();
       registry4 = new ScopedRegistry();
     }
   });
 
-  // src/core/define/resolveAvatar.ts
+  // ../../src/core/define/resolveAvatar.ts
   function resolveAvatarDefinition(def) {
     const fam = getAvatarFamilyDefaults(def.family);
     if (!def.id) throw new Error("defineAvatar: `id` is required");
@@ -45471,7 +45471,7 @@ void main() {
   }
   var DEFAULT_JELLY;
   var init_resolveAvatar = __esm({
-    "src/core/define/resolveAvatar.ts"() {
+    "../../src/core/define/resolveAvatar.ts"() {
       "use strict";
       init_features();
       init_eyes();
@@ -45480,22 +45480,22 @@ void main() {
     }
   });
 
-  // src/core/math/Bezier.ts
+  // ../../src/core/math/Bezier.ts
   function formatCoord(val) {
     const rounded = Math.round(val * 1e3) / 1e3;
     return rounded.toString();
   }
   var init_Bezier = __esm({
-    "src/core/math/Bezier.ts"() {
+    "../../src/core/math/Bezier.ts"() {
       "use strict";
       init_Vector2D();
     }
   });
 
-  // src/core/scenegraph/manifolds/FlatManifold.ts
+  // ../../src/core/scenegraph/manifolds/FlatManifold.ts
   var FlatManifold;
   var init_FlatManifold = __esm({
-    "src/core/scenegraph/manifolds/FlatManifold.ts"() {
+    "../../src/core/scenegraph/manifolds/FlatManifold.ts"() {
       "use strict";
       init_Vector2D();
       init_Bezier();
@@ -45542,10 +45542,10 @@ void main() {
     }
   });
 
-  // src/core/math/Vector3D.ts
+  // ../../src/core/math/Vector3D.ts
   var Vector3D;
   var init_Vector3D = __esm({
-    "src/core/math/Vector3D.ts"() {
+    "../../src/core/math/Vector3D.ts"() {
       "use strict";
       Vector3D = class _Vector3D {
         x;
@@ -45662,10 +45662,10 @@ void main() {
     }
   });
 
-  // src/core/math/Matrix3D.ts
+  // ../../src/core/math/Matrix3D.ts
   var Matrix3D;
   var init_Matrix3D = __esm({
-    "src/core/math/Matrix3D.ts"() {
+    "../../src/core/math/Matrix3D.ts"() {
       "use strict";
       init_Vector3D();
       Matrix3D = class _Matrix3D {
@@ -45768,10 +45768,10 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/manifolds/SphericalManifold.ts
+  // ../../src/core/scenegraph/manifolds/SphericalManifold.ts
   var SphericalManifold;
   var init_SphericalManifold = __esm({
-    "src/core/scenegraph/manifolds/SphericalManifold.ts"() {
+    "../../src/core/scenegraph/manifolds/SphericalManifold.ts"() {
       "use strict";
       init_hypot();
       init_Vector2D();
@@ -45915,10 +45915,10 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/manifolds/CylindricalManifold.ts
+  // ../../src/core/scenegraph/manifolds/CylindricalManifold.ts
   var CylindricalManifold;
   var init_CylindricalManifold = __esm({
-    "src/core/scenegraph/manifolds/CylindricalManifold.ts"() {
+    "../../src/core/scenegraph/manifolds/CylindricalManifold.ts"() {
       "use strict";
       init_Vector2D();
       init_Interpolation();
@@ -45987,7 +45987,7 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/manifolds/createManifold.ts
+  // ../../src/core/scenegraph/manifolds/createManifold.ts
   function createManifoldFromPlane(desc) {
     const cx = desc.center?.[0] ?? 50;
     const cy = desc.center?.[1] ?? 50;
@@ -46003,7 +46003,7 @@ void main() {
     }
   }
   var init_createManifold = __esm({
-    "src/core/scenegraph/manifolds/createManifold.ts"() {
+    "../../src/core/scenegraph/manifolds/createManifold.ts"() {
       "use strict";
       init_FlatManifold();
       init_SphericalManifold();
@@ -46011,7 +46011,7 @@ void main() {
     }
   });
 
-  // src/core/types/Transform3D.ts
+  // ../../src/core/types/Transform3D.ts
   function createDefaultTransform3D() {
     return {
       position: [0, 0, 0],
@@ -46020,12 +46020,12 @@ void main() {
     };
   }
   var init_Transform3D = __esm({
-    "src/core/types/Transform3D.ts"() {
+    "../../src/core/types/Transform3D.ts"() {
       "use strict";
     }
   });
 
-  // src/core/channel/Interpolators.ts
+  // ../../src/core/channel/Interpolators.ts
   function lerpScalar(a, b, t) {
     return lerp2(a, b, t);
   }
@@ -46090,16 +46090,16 @@ void main() {
     return lerp2(base, target2, weight);
   }
   var init_Interpolators = __esm({
-    "src/core/channel/Interpolators.ts"() {
+    "../../src/core/channel/Interpolators.ts"() {
       "use strict";
       init_Interpolation();
     }
   });
 
-  // src/core/channel/ChannelBuffer.ts
+  // ../../src/core/channel/ChannelBuffer.ts
   var ChannelBuffer;
   var init_ChannelBuffer = __esm({
-    "src/core/channel/ChannelBuffer.ts"() {
+    "../../src/core/channel/ChannelBuffer.ts"() {
       "use strict";
       init_Interpolators();
       ChannelBuffer = class _ChannelBuffer {
@@ -46257,10 +46257,10 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/AvatarNode.ts
+  // ../../src/core/scenegraph/AvatarNode.ts
   var _parentRot, _localRot, _worldRot, AvatarNode;
   var init_AvatarNode = __esm({
-    "src/core/scenegraph/AvatarNode.ts"() {
+    "../../src/core/scenegraph/AvatarNode.ts"() {
       "use strict";
       init_Transform3D();
       init_ChannelBuffer();
@@ -46453,10 +46453,10 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/AtomNode.ts
+  // ../../src/core/scenegraph/AtomNode.ts
   var AtomNode;
   var init_AtomNode = __esm({
-    "src/core/scenegraph/AtomNode.ts"() {
+    "../../src/core/scenegraph/AtomNode.ts"() {
       "use strict";
       init_AvatarNode();
       AtomNode = class extends AvatarNode {
@@ -46480,13 +46480,13 @@ void main() {
     }
   });
 
-  // src/core/channel/ChannelSchema.ts
+  // ../../src/core/channel/ChannelSchema.ts
   function defineChannel(def) {
     return def;
   }
   var TransformChannelSchema;
   var init_ChannelSchema = __esm({
-    "src/core/channel/ChannelSchema.ts"() {
+    "../../src/core/channel/ChannelSchema.ts"() {
       "use strict";
       TransformChannelSchema = {
         xOffset: defineChannel({ name: "xOffset", type: "float", defaultValue: 0, blendMode: "additive" }),
@@ -46503,10 +46503,10 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/GroupNode.ts
+  // ../../src/core/scenegraph/GroupNode.ts
   var GroupNode;
   var init_GroupNode = __esm({
-    "src/core/scenegraph/GroupNode.ts"() {
+    "../../src/core/scenegraph/GroupNode.ts"() {
       "use strict";
       init_AvatarNode();
       init_ChannelSchema();
@@ -46519,7 +46519,7 @@ void main() {
     }
   });
 
-  // src/core/define/sceneBuilder.ts
+  // ../../src/core/define/sceneBuilder.ts
   function qualify(prefix, localId) {
     if (localId.includes(":")) return localId;
     return `${prefix}:${localId}`;
@@ -46570,7 +46570,7 @@ void main() {
     }
   }
   var init_sceneBuilder = __esm({
-    "src/core/define/sceneBuilder.ts"() {
+    "../../src/core/define/sceneBuilder.ts"() {
       "use strict";
       init_createManifold();
       init_AtomNode();
@@ -46578,14 +46578,14 @@ void main() {
     }
   });
 
-  // src/core/controllers/PeriodicTriggerController.ts
+  // ../../src/core/controllers/PeriodicTriggerController.ts
   var init_PeriodicTriggerController = __esm({
-    "src/core/controllers/PeriodicTriggerController.ts"() {
+    "../../src/core/controllers/PeriodicTriggerController.ts"() {
       "use strict";
     }
   });
 
-  // src/core/define/controllerFactories.ts
+  // ../../src/core/define/controllerFactories.ts
   function qualifyId(prefix, localId) {
     if (localId.includes(":")) return localId;
     return `${prefix}:${localId}`;
@@ -46599,14 +46599,14 @@ void main() {
     };
   }
   var init_controllerFactories = __esm({
-    "src/core/define/controllerFactories.ts"() {
+    "../../src/core/define/controllerFactories.ts"() {
       "use strict";
       init_gaze();
       init_PeriodicTriggerController();
     }
   });
 
-  // src/core/define/materializeAvatar.ts
+  // ../../src/core/define/materializeAvatar.ts
   function materializeDefinedAvatar(avatar, context) {
     const instance = context.instance;
     if (!instance) return;
@@ -46634,7 +46634,7 @@ void main() {
     }
   }
   var init_materializeAvatar = __esm({
-    "src/core/define/materializeAvatar.ts"() {
+    "../../src/core/define/materializeAvatar.ts"() {
       "use strict";
       init_presets();
       init_sceneBuilder();
@@ -46642,7 +46642,7 @@ void main() {
     }
   });
 
-  // src/core/define/defineAvatar.ts
+  // ../../src/core/define/defineAvatar.ts
   function defineAvatar(input) {
     if (!("canvas" in input)) return resolveAvatarDefinition(input);
     const defined2 = {
@@ -46674,14 +46674,14 @@ void main() {
     return defined2;
   }
   var init_defineAvatar = __esm({
-    "src/core/define/defineAvatar.ts"() {
+    "../../src/core/define/defineAvatar.ts"() {
       "use strict";
       init_materializeAvatar();
       init_resolveAvatar();
     }
   });
 
-  // src/core/scenegraph/bodyShapes.ts
+  // ../../src/core/scenegraph/bodyShapes.ts
   function listAvatarShapes() {
     return shapes2.names();
   }
@@ -46697,7 +46697,7 @@ void main() {
   }
   var shapes2;
   var init_bodyShapes = __esm({
-    "src/core/scenegraph/bodyShapes.ts"() {
+    "../../src/core/scenegraph/bodyShapes.ts"() {
       "use strict";
       init_hypot();
       init_ScopedRegistry();
@@ -46706,7 +46706,7 @@ void main() {
     }
   });
 
-  // src/core/controls/controls.ts
+  // ../../src/core/controls/controls.ts
   function applyControlValue(controls, model, path, value) {
     const control = controls.find((c) => c.path === path);
     return control?.set ? control.set(model, value) : setPath(model, path, value);
@@ -46734,7 +46734,7 @@ void main() {
   }
   var entries, factories, AVATAR_CONTROL_ORDER, hasJelly, gazeOn, gazeGet, gazeSet, gazeRange, freeBodyShape, eyesGet;
   var init_controls = __esm({
-    "src/core/controls/controls.ts"() {
+    "../../src/core/controls/controls.ts"() {
       "use strict";
       init_presets();
       init_resolveAvatar();
@@ -46867,7 +46867,7 @@ void main() {
     }
   });
 
-  // src/core/catalog/catalog.ts
+  // ../../src/core/catalog/catalog.ts
   function changed() {
     snapshot = {
       version: snapshot.version + 1,
@@ -46939,7 +46939,7 @@ void main() {
   }
   var families, presets2, atoms, variants, variantScope, listeners, snapshot, byOrder;
   var init_catalog = __esm({
-    "src/core/catalog/catalog.ts"() {
+    "../../src/core/catalog/catalog.ts"() {
       "use strict";
       init_resolveAvatar();
       init_defineAvatar();
@@ -46956,7 +46956,7 @@ void main() {
     }
   });
 
-  // src/adapters/three/rig/atomDrawers.ts
+  // ../../src/adapters/three/rig/atomDrawers.ts
   function registerAtomDrawer(drawer) {
     drawers.set(drawer.kind, drawer);
   }
@@ -46971,7 +46971,7 @@ void main() {
   }
   var drawers, DEFAULT_COMPOSITION, DEFAULT_PROFILE, profiles;
   var init_atomDrawers = __esm({
-    "src/adapters/three/rig/atomDrawers.ts"() {
+    "../../src/adapters/three/rig/atomDrawers.ts"() {
       "use strict";
       drawers = /* @__PURE__ */ new Map();
       DEFAULT_COMPOSITION = ["body", "furShells", "reliefEyes", "reliefMouth", "accessories", "atoms", "effects", "jelly"];
@@ -46980,7 +46980,7 @@ void main() {
     }
   });
 
-  // src/core/define/diffAvatar.ts
+  // ../../src/core/define/diffAvatar.ts
   function sameValue(a, b) {
     if (a === b) return true;
     if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
@@ -47014,7 +47014,7 @@ void main() {
   }
   var omit;
   var init_diffAvatar = __esm({
-    "src/core/define/diffAvatar.ts"() {
+    "../../src/core/define/diffAvatar.ts"() {
       "use strict";
       init_features();
       init_eyes();
@@ -47027,7 +47027,7 @@ void main() {
     }
   });
 
-  // src/core/color/color.ts
+  // ../../src/core/color/color.ts
   function colorToRgb(c) {
     if (typeof c === "number") return [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255];
     let h = String(c).trim().replace("#", "");
@@ -47057,7 +47057,7 @@ void main() {
   }
   var toLin, toSrgb, ColorSpring;
   var init_color = __esm({
-    "src/core/color/color.ts"() {
+    "../../src/core/color/color.ts"() {
       "use strict";
       init_Spring();
       toLin = (u) => u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4);
@@ -47088,7 +47088,7 @@ void main() {
     }
   });
 
-  // src/core/color/tint.ts
+  // ../../src/core/color/tint.ts
   function rgbToHsl([r, g, b]) {
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
     const l = (max + min) / 2;
@@ -47175,7 +47175,7 @@ void main() {
   }
   var CONTRAST_PIVOT, NEUTRAL_SAT;
   var init_tint = __esm({
-    "src/core/color/tint.ts"() {
+    "../../src/core/color/tint.ts"() {
       "use strict";
       init_color();
       init_Interpolation();
@@ -47184,7 +47184,7 @@ void main() {
     }
   });
 
-  // src/core/face/mouth.ts
+  // ../../src/core/face/mouth.ts
   function registerMouthShape(name, shape) {
     shapes3.set(name, shape);
     registerAvatarOption("mouthShape", name);
@@ -47292,7 +47292,7 @@ void main() {
   }
   var DEFAULT_MOUTH, shapes3, installed, MOUTH_PRESET_SHAPE, MOUTH_IDLE_SHAPE, familyDefaults, has;
   var init_mouth = __esm({
-    "src/core/face/mouth.ts"() {
+    "../../src/core/face/mouth.ts"() {
       "use strict";
       init_features();
       init_controls();
@@ -47350,7 +47350,7 @@ void main() {
     }
   });
 
-  // src/adapters/three/rig/anchors.ts
+  // ../../src/adapters/three/rig/anchors.ts
   function createAnchorFrame() {
     return { position: new Vector3(), normal: new Vector3(0, 1, 0) };
   }
@@ -47444,7 +47444,7 @@ void main() {
   }
   var providers, surfaceCache, UP, TMP_O, TMP_W, RigAnchors;
   var init_anchors = __esm({
-    "src/adapters/three/rig/anchors.ts"() {
+    "../../src/adapters/three/rig/anchors.ts"() {
       "use strict";
       init_three_module();
       init_mouth();
@@ -47468,7 +47468,7 @@ void main() {
     }
   });
 
-  // src/core/scenegraph/bodyGrid.ts
+  // ../../src/core/scenegraph/bodyGrid.ts
   function bodyGridIndices() {
     if (indexCache) return indexCache;
     const { W, H } = BODY_GRID;
@@ -47608,7 +47608,7 @@ void main() {
   }
   var BODY_GRID, V3, V2, indexCache, bodyGridCount, sphereSurface, bodySurfaces, targetCache;
   var init_bodyGrid = __esm({
-    "src/core/scenegraph/bodyGrid.ts"() {
+    "../../src/core/scenegraph/bodyGrid.ts"() {
       "use strict";
       init_hypot();
       init_bodyShapes();
@@ -47643,7 +47643,7 @@ void main() {
     }
   });
 
-  // src/adapters/three/rig/parts/bodyGrid.ts
+  // ../../src/adapters/three/rig/parts/bodyGrid.ts
   function bodyGridIndex() {
     return indexCache2 ??= new BufferAttribute(bodyGridIndices(), 1);
   }
@@ -47680,7 +47680,7 @@ void main() {
   }
   var indexCache2;
   var init_bodyGrid2 = __esm({
-    "src/adapters/three/rig/parts/bodyGrid.ts"() {
+    "../../src/adapters/three/rig/parts/bodyGrid.ts"() {
       "use strict";
       init_three_module();
       init_bodyGrid();
@@ -47689,7 +47689,7 @@ void main() {
     }
   });
 
-  // src/adapters/three/rig/parts/body.ts
+  // ../../src/adapters/three/rig/parts/body.ts
   function createTaperedTubeGeometry(points, radius = 0.13, taper = 0.6) {
     const curve = new CatmullRomCurve3(points.map((a) => new Vector3(...a)));
     const tubular = 40;
@@ -47706,7 +47706,7 @@ void main() {
     return tube;
   }
   var init_body = __esm({
-    "src/adapters/three/rig/parts/body.ts"() {
+    "../../src/adapters/three/rig/parts/body.ts"() {
       "use strict";
       init_three_module();
       init_bodyShapes();
@@ -47717,7 +47717,7 @@ void main() {
     }
   });
 
-  // src/core/plugins/fur.schema.ts
+  // ../../src/core/plugins/fur.schema.ts
   function configureFurShells(a, b) {
     const family = typeof a === "string" ? a : void 0;
     const next = (typeof a === "object" ? a : b) ?? {};
@@ -47739,7 +47739,7 @@ void main() {
   }
   var DEFAULT_FUR, NEUTRAL_STYLE, styles, activeFamily, hasFur, knitFamily, hasKnitFur;
   var init_fur_schema = __esm({
-    "src/core/plugins/fur.schema.ts"() {
+    "../../src/core/plugins/fur.schema.ts"() {
       "use strict";
       init_features();
       init_controls();
@@ -47824,7 +47824,7 @@ void main() {
     }
   });
 
-  // src/adapters/three/rig/parts/furEyeMask.ts
+  // ../../src/adapters/three/rig/parts/furEyeMask.ts
   function furEyeClearing(m) {
     return {
       setShape(sdf) {
@@ -47863,7 +47863,7 @@ void main() {
   }
   var EMPTY_SDF, EYE_SDF_DOMAIN, EYE_SDF_RANGE, EYE_CLEAR_MAX, EYE_SDF_DOMAIN_IN, EYE_SDF_BORDER, FUR_EYE_MASK_GLSL;
   var init_furEyeMask = __esm({
-    "src/adapters/three/rig/parts/furEyeMask.ts"() {
+    "../../src/adapters/three/rig/parts/furEyeMask.ts"() {
       "use strict";
       init_hypot();
       init_three_module();
@@ -47913,7 +47913,7 @@ float furEyeDist(vec3 p) {
     }
   });
 
-  // src/adapters/three/rig/parts/mouthMask.ts
+  // ../../src/adapters/three/rig/parts/mouthMask.ts
   function createFurMouthMask(body = "#808080") {
     const mc = mouthColors("auto", body);
     return {
@@ -47944,7 +47944,7 @@ float furEyeDist(vec3 p) {
   }
   var MOUTH_SAMPLES, N1, FUR_MOUTH_MASK_GLSL, FUR_MOUTH_BEND_GLSL;
   var init_mouthMask = __esm({
-    "src/adapters/three/rig/parts/mouthMask.ts"() {
+    "../../src/adapters/three/rig/parts/mouthMask.ts"() {
       "use strict";
       init_three_module();
       init_mouth();
@@ -48012,10 +48012,10 @@ float furMouthShade(vec3 p, inout vec3 col) {
     }
   });
 
-  // src/adapters/three/rig/parts/shellStack.ts
+  // ../../src/adapters/three/rig/parts/shellStack.ts
   var SHELL_VERTEX_GLSL, SHELL_ASSIGN_GLSL, SHELL_FRAGMENT_GLSL, ShellStack;
   var init_shellStack = __esm({
-    "src/adapters/three/rig/parts/shellStack.ts"() {
+    "../../src/adapters/three/rig/parts/shellStack.ts"() {
       "use strict";
       init_three_module();
       SHELL_VERTEX_GLSL = /* glsl */
@@ -48124,10 +48124,10 @@ vFurShell = furShellV;`;
     }
   });
 
-  // src/adapters/three/rig/parts/furTweens.ts
+  // ../../src/adapters/three/rig/parts/furTweens.ts
   var FurTweens;
   var init_furTweens = __esm({
-    "src/adapters/three/rig/parts/furTweens.ts"() {
+    "../../src/adapters/three/rig/parts/furTweens.ts"() {
       "use strict";
       init_fur_schema();
       init_Spring();
@@ -48181,10 +48181,10 @@ vFurShell = furShellV;`;
     }
   });
 
-  // node_modules/three/examples/jsm/objects/MarchingCubes.js
+  // ../../node_modules/three/examples/jsm/objects/MarchingCubes.js
   var MarchingCubes, edgeTable, triTable;
   var init_MarchingCubes = __esm({
-    "node_modules/three/examples/jsm/objects/MarchingCubes.js"() {
+    "../../node_modules/three/examples/jsm/objects/MarchingCubes.js"() {
       init_three_module();
       MarchingCubes = class extends Mesh {
         /**
@@ -53013,7 +53013,7 @@ vFurShell = furShellV;`;
     }
   });
 
-  // src/adapters/three/rig/parts/sdfBody.ts
+  // ../../src/adapters/three/rig/parts/sdfBody.ts
   function registerSdfBody(name, builder) {
     builders2.set(name, builder);
   }
@@ -53171,7 +53171,7 @@ vFurShell = furShellV;`;
   }
   var builders2, NORMAL_EPS, meshCache;
   var init_sdfBody = __esm({
-    "src/adapters/three/rig/parts/sdfBody.ts"() {
+    "../../src/adapters/three/rig/parts/sdfBody.ts"() {
       "use strict";
       init_three_module();
       init_MarchingCubes();
@@ -53202,7 +53202,7 @@ vFurShell = furShellV;`;
     }
   });
 
-  // src/adapters/three/rig/parts/bandMask.ts
+  // ../../src/adapters/three/rig/parts/bandMask.ts
   function createFurBandMask() {
     return {
       uBandC: { value: new Vector3() },
@@ -53235,7 +53235,7 @@ vFurShell = furShellV;`;
   }
   var FUR_BAND_SDF_GLSL, FUR_BAND_MASK_GLSL;
   var init_bandMask = __esm({
-    "src/adapters/three/rig/parts/bandMask.ts"() {
+    "../../src/adapters/three/rig/parts/bandMask.ts"() {
       "use strict";
       init_three_module();
       FUR_BAND_SDF_GLSL = /* glsl */
@@ -53372,7 +53372,7 @@ float furBandShade(vec3 p, inout vec3 col) {
     }
   });
 
-  // src/core/plugins/plush.schema.ts
+  // ../../src/core/plugins/plush.schema.ts
   function configurePlushDefaults(family, params) {
     familyDefaults2.set(family, { ...DEFAULT_PLUSH, ...familyDefaults2.get(family), ...params });
   }
@@ -53384,7 +53384,7 @@ float furBandShade(vec3 p, inout vec3 col) {
   }
   var MAX_PLUSH_SHELLS, DEFAULT_PLUSH, familyDefaults2, has2, FIXED_UNDER_RANDOMIZE, range;
   var init_plush_schema = __esm({
-    "src/core/plugins/plush.schema.ts"() {
+    "../../src/core/plugins/plush.schema.ts"() {
       "use strict";
       init_features();
       init_controls();
@@ -53456,7 +53456,7 @@ float furBandShade(vec3 p, inout vec3 col) {
     }
   });
 
-  // src/adapters/three/rig/parts/shellFur.ts
+  // ../../src/adapters/three/rig/parts/shellFur.ts
   function createSurfaceGlow() {
     return { uGlow: { value: new Vector4(0, 0, 1, 0.35) }, uGlowColor: { value: new Color(0, 0, 0) } };
   }
@@ -53653,7 +53653,7 @@ ${glow ? `  if (uGlowColor.r + uGlowColor.g + uGlowColor.b > 0.0) {
   }
   var FALLBACK_LENGTH, FUR_NOISE_GLSL, FUR_FADE_GLSL, FUR_GLOW_GLSL, BASE_SHELL;
   var init_shellFur = __esm({
-    "src/adapters/three/rig/parts/shellFur.ts"() {
+    "../../src/adapters/three/rig/parts/shellFur.ts"() {
       "use strict";
       init_three_module();
       init_atomDrawers();
@@ -53724,7 +53724,7 @@ uniform vec4 uGlow; uniform vec3 uGlowColor;
     }
   });
 
-  // src/adapters/three/rig/parts/tentacles.ts
+  // ../../src/adapters/three/rig/parts/tentacles.ts
   function reachArc(root, target2, length, up, out) {
     const chord = ARC_C.subVectors(target2, root);
     const d = chord.length();
@@ -53789,7 +53789,7 @@ uniform vec4 uGlow; uniform vec3 uGlowColor;
   }
   var SLEEP_FRAMES, SLEEP_EPS, BODY_EPS, STIFFNESS, ARC_C, ARC_P, ARC_M, ARC_A, ARC_B, ARC_Q, layouts, RADIAL, RINGS2, CAP_RINGS, SUB, TINT_W, TINT_H, TUBE_GLSL_HEADER, TUBE_GLSL_BODY, ITER, INSET_SLACK, COL_LAT, COL_LON, ChainSpline, Chain;
   var init_tentacles = __esm({
-    "src/adapters/three/rig/parts/tentacles.ts"() {
+    "../../src/adapters/three/rig/parts/tentacles.ts"() {
       "use strict";
       init_three_module();
       init_atomDrawers();
@@ -54376,17 +54376,17 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.family.ts
+  // ../../src/avatars/fluffies/fluffies.family.ts
   var FLUFFIES_FAMILY, FLUFFIES_FAMILIES;
   var init_fluffies_family = __esm({
-    "src/avatars/fluffies/fluffies.family.ts"() {
+    "../../src/avatars/fluffies/fluffies.family.ts"() {
       "use strict";
       FLUFFIES_FAMILY = "fluffies";
       FLUFFIES_FAMILIES = [FLUFFIES_FAMILY];
     }
   });
 
-  // src/avatars/fluffies/fluffies.channels.ts
+  // ../../src/avatars/fluffies/fluffies.channels.ts
   function installFluffiesChannels() {
     if (done3) return;
     done3 = true;
@@ -54432,7 +54432,7 @@ attribute vec3 tubeVert;
   }
   var FLUFFIES_SPEECH_CHANNEL, FLUFFIES_EARS_CHANNEL, FLUFFIES_TAIL_CHANNEL, done3;
   var init_fluffies_channels = __esm({
-    "src/avatars/fluffies/fluffies.channels.ts"() {
+    "../../src/avatars/fluffies/fluffies.channels.ts"() {
       "use strict";
       init_channel();
       init_fluffies_family();
@@ -54444,7 +54444,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.behaviors.ts
+  // ../../src/avatars/fluffies/fluffies.behaviors.ts
   function installFluffiesBehaviors() {
     if (done4) return;
     done4 = true;
@@ -54452,7 +54452,7 @@ attribute vec3 tubeVert;
   }
   var joints, set, reset, fluffiesTalk, fluffiesEarFlick, fluffiesTailWag, fluffiesListen, fluffiesHop, fluffiesBehaviors, done4;
   var init_fluffies_behaviors = __esm({
-    "src/avatars/fluffies/fluffies.behaviors.ts"() {
+    "../../src/avatars/fluffies/fluffies.behaviors.ts"() {
       "use strict";
       init_behaviors();
       init_behaviors();
@@ -54559,7 +54559,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.parts.ts
+  // ../../src/avatars/fluffies/fluffies.parts.ts
   function resolveParts(species, overrides) {
     return { ...species.parts, ...overrides ?? {} };
   }
@@ -54573,7 +54573,7 @@ attribute vec3 tubeVert;
   }
   var FLUFFIES_PART_CATALOG, FLUFFIES_BASE_TORSO, CHUBBY_EGG, P, FLUFFIES_SPECIES, FLUFFIES_SPECIES_ORDER, FLUFFIES_BODY_SHAPES, FLUFFIES_HEAD_SHAPES;
   var init_fluffies_parts = __esm({
-    "src/avatars/fluffies/fluffies.parts.ts"() {
+    "../../src/avatars/fluffies/fluffies.parts.ts"() {
       "use strict";
       FLUFFIES_PART_CATALOG = {
         body: [
@@ -54675,6 +54675,10 @@ attribute vec3 tubeVert;
         browR: 0,
         browX: 0.22,
         browY: 0.66,
+        browShelfR: 0,
+        browFront: 0,
+        browLip: 0,
+        bridgeR: 0,
         chinR: 0,
         socketR: 0,
         blend: 0.18
@@ -54686,13 +54690,13 @@ attribute vec3 tubeVert;
           name: "Bear",
           tagline: "Round ears, a soft snout, plush paws",
           palette: { fur: "#a4713f", belly: "#f0dcc0", accent: "#4a3423", accent2: "#d9b48f" },
-          body: P({ muzzleR: 0.17, muzzleY: 0.38, muzzleW: 1.15, muzzleOut: 0.08, browR: 0.15, browX: 0.2, browY: 0.66, chinR: 0.1, socketR: 0.13, cheekR: 0.17, cheekX: 0.29 }),
+          body: P({ muzzleR: 0.19, muzzleY: 0.38, muzzleW: 1.02, muzzleOut: 0.09, browR: 0.13, browX: 0.208, browY: 0.585, browShelfR: 0.17, browFront: 0.12, browLip: 0.515, bridgeR: 0.06, chinR: 0.1, socketR: 0, cheekR: 0.2, cheekX: 0.29 }),
           parts: { body: "chubby-egg", head: "round", ears: "round", horns: "none", crest: "none", eyes: "bead", nose: "snout", mouth: "smile", arms: "paws", feet: "paws", tail: "nub", belly: "belly" },
           markings: [{ at: [0, -0.34], radii: [0.34, 0.4], front: 0.1, soft: 0.75 }, { at: [0, 0.38], radii: [0.155, 0.19], front: 0.25, soft: 0.6 }],
           shortFur: [{ at: [0, 0.32, 0.44], radii: [0.28, 0.24, 0.32], length: 0.62, lighten: 0.1 }],
           anchor: { y: 0.46, width: 0.7, height: 0.62 },
-          eye: { size: 0.34, spacing: 0.54, depth: 0.8, outlineWidth: 0.14 },
-          mouth: { shape: "smile", width: 0.26 }
+          eye: { size: 0.34, spacing: 0.54, depth: 0.5, outlineWidth: 0.14 },
+          mouth: { shape: "smile", width: 0.16 }
         },
         calf: {
           id: "calf",
@@ -54789,7 +54793,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.atoms.ts
+  // ../../src/avatars/fluffies/fluffies.atoms.ts
   function speciesDefinition(species) {
     const sil = silhouetteOf(species, species.parts.body, species.parts.head);
     const eyeY = sil.headY - 0.06;
@@ -54883,7 +54887,7 @@ attribute vec3 tubeVert;
   }
   var FLUFFIES_ATOMS, SLOT_LABELS, FLUFFIES_BODY_CENTER_Y, done5;
   var init_fluffies_atoms = __esm({
-    "src/avatars/fluffies/fluffies.atoms.ts"() {
+    "../../src/avatars/fluffies/fluffies.atoms.ts"() {
       "use strict";
       init_catalog();
       init_fluffies_family();
@@ -54908,7 +54912,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/core/studio/manifest.ts
+  // ../../src/core/studio/manifest.ts
   function registerAvatarStudio(manifest) {
     if (manifest.previews === "live" && manifest.source.kind === "config" && !manifest.source.preview) {
       throw new Error(`registerAvatarStudio(${manifest.id}): previews 'live' needs source.preview`);
@@ -54917,13 +54921,13 @@ attribute vec3 tubeVert;
   }
   var studios;
   var init_manifest = __esm({
-    "src/core/studio/manifest.ts"() {
+    "../../src/core/studio/manifest.ts"() {
       "use strict";
       studios = /* @__PURE__ */ new Map();
     }
   });
 
-  // src/avatars/fluffies/fluffies.studio.ts
+  // ../../src/avatars/fluffies/fluffies.studio.ts
   function registerFluffiesStudio() {
     registerAvatarStudio({
       id: "fluffies",
@@ -54944,17 +54948,17 @@ attribute vec3 tubeVert;
     });
   }
   var init_fluffies_studio = __esm({
-    "src/avatars/fluffies/fluffies.studio.ts"() {
+    "../../src/avatars/fluffies/fluffies.studio.ts"() {
       "use strict";
       init_manifest();
       init_fluffies_family();
     }
   });
 
-  // src/avatars/fluffies/fluffies.presets.ts
+  // ../../src/avatars/fluffies/fluffies.presets.ts
   var SPECIES_NAMES, fluffiesCompositions, fluffiesPresets;
   var init_fluffies_presets = __esm({
-    "src/avatars/fluffies/fluffies.presets.ts"() {
+    "../../src/avatars/fluffies/fluffies.presets.ts"() {
       "use strict";
       init_catalog();
       init_fluffies_atoms();
@@ -54993,7 +54997,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.sdf.ts
+  // ../../src/avatars/fluffies/fluffies.sdf.ts
   function smin(a, b, k) {
     if (k <= 0) return Math.min(a, b);
     const h = clamp5(0.5 + 0.5 * (b - a) / k, 0, 1);
@@ -55023,6 +55027,11 @@ attribute vec3 tubeVert;
     const markings = p.markings ?? [];
     const kBody = Math.max(0.02, p.blend);
     const kStub = Math.max(0.02, p.blend * 0.55);
+    const faceZAt = (yy, xx) => {
+      const dy = (yy - p.headY) / hry;
+      const dx = xx / hrx;
+      return hrz * Math.sqrt(Math.max(0, 1 - dy * dy - dx * dx));
+    };
     const hrx = p.headR * p.headW;
     const hry = p.headR * p.headH;
     const hrz = p.headR * p.headD;
@@ -55050,6 +55059,24 @@ attribute vec3 tubeVert;
         for (const side of [-1, 1]) {
           const brow = ellipsoid(x, y, z, side * p.browX, p.browY, faceZ * 0.84, p.browR, p.browR * 0.52, p.browR * 0.6);
           d = smin(d, brow, kBody * 0.55);
+        }
+      }
+      if (p.browShelfR > 0) {
+        const rz = p.browShelfR * 0.72;
+        for (const side of [-1, 1]) {
+          const cz = faceZAt(p.browY, p.browX) + p.browFront - rz;
+          let shelf = ellipsoid(x, y, z, side * p.browX, p.browY, cz, p.browShelfR * 0.95, p.browShelfR * 0.75, rz);
+          shelf = smax(shelf, p.browLip - y, 0.025);
+          d = smin(d, shelf, kBody * 0.3);
+        }
+      }
+      if (p.bridgeR > 0) {
+        const y0 = p.muzzleY + p.bridgeR * 1.4;
+        const y1 = p.browY - p.browShelfR * 0.5;
+        for (let i = 0; i <= 6; i++) {
+          const yy = y0 + (y1 - y0) * i / 6;
+          const r = p.bridgeR * (1 - 0.4 * (i / 6));
+          d = smin(d, ellipsoid(x, y, z, 0, yy, faceZAt(yy, 0) + r * 0.15, r, r * 1.15, r * 0.85), kBody * 0.45);
         }
       }
       if (p.chinR > 0) {
@@ -55109,7 +55136,7 @@ attribute vec3 tubeVert;
           const d = (pos[1] - creaseY) / 0.1;
           const band = Math.exp(-d * d);
           const side = 1 - Math.min(1, Math.abs(pos[0]) / 0.6);
-          return 1 - 0.55 * band * (0.3 + 0.7 * side);
+          return 1 - 0.38 * band * (0.3 + 0.7 * side);
         }
       }
     };
@@ -55138,7 +55165,7 @@ attribute vec3 tubeVert;
   }
   var clamp5, smoothstep3;
   var init_fluffies_sdf = __esm({
-    "src/avatars/fluffies/fluffies.sdf.ts"() {
+    "../../src/avatars/fluffies/fluffies.sdf.ts"() {
       "use strict";
       clamp5 = (v, a, b) => v < a ? a : v > b ? b : v;
       smoothstep3 = (e0, e1, x) => {
@@ -55148,7 +55175,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/three/fluffies.bodies.ts
+  // ../../src/avatars/fluffies/three/fluffies.bodies.ts
   function registerFluffiesBodies() {
     if (done6) return;
     done6 = true;
@@ -55160,7 +55187,7 @@ attribute vec3 tubeVert;
   }
   var FLUFFIES_BODY_SHAPE, done6;
   var init_fluffies_bodies = __esm({
-    "src/avatars/fluffies/three/fluffies.bodies.ts"() {
+    "../../src/avatars/fluffies/three/fluffies.bodies.ts"() {
       "use strict";
       init_sdfBody();
       init_fluffies_parts();
@@ -55170,7 +55197,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
+  // ../../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
   function getUv(faceDirVector, normal, uvAxis, projectionAxis, radius, sideLength) {
     const totArcLength = 2 * Math.PI * radius / 4;
     const centerLength = Math.max(sideLength - 2 * radius, 0);
@@ -55189,7 +55216,7 @@ attribute vec3 tubeVert;
   }
   var _tempNormal, RoundedBoxGeometry;
   var init_RoundedBoxGeometry = __esm({
-    "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"() {
+    "../../node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"() {
       init_three_module();
       _tempNormal = new Vector3();
       RoundedBoxGeometry = class _RoundedBoxGeometry extends BoxGeometry {
@@ -55297,7 +55324,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/three/fluffies.parts.ts
+  // ../../src/avatars/fluffies/three/fluffies.parts.ts
   function smoothMaterial(color, roughness = 0.5, clearcoat = 0.3) {
     return new MeshPhysicalMaterial({
       color: new Color(color),
@@ -55389,13 +55416,13 @@ attribute vec3 tubeVert;
       if (parts.crest === "tuft") {
         for (let i = 0; i < 3; i++) {
           const a = (i - 1) * 0.5;
-          const tuft = furMesh(
+          const tuft2 = furMesh(
             createTaperedTubeGeometry([[0, 0, 0], [Math.sin(a) * 0.05, 0.1, Math.cos(a) * 0.03], [Math.sin(a) * 0.1, 0.19, Math.cos(a) * 0.06]], 0.055, 0.55),
             1.1
           );
-          tuft.position.set(0, topY - 0.02, 0.02);
-          tuft.rotation.z = a * 0.5;
-          head.add(tuft);
+          tuft2.position.set(0, topY - 0.02, 0.02);
+          tuft2.rotation.z = a * 0.5;
+          head.add(tuft2);
         }
       } else if (parts.crest === "forelock") {
         const lock = furMesh(
@@ -55453,28 +55480,55 @@ attribute vec3 tubeVert;
     }
     const armKind = parts.arms;
     const ARM = {
-      paws: { len: 0.18, r0: 0.13, r1: 0.12, tip: 0.13, out: 0.42, tipColor: pal.belly },
+      paws: { len: 0.34, r0: 0.16, r1: 0.13, tip: 0.15, out: 0.54, tipColor: pal.belly },
       forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
       flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
       wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 }
     };
     const armSpec = ARM[armKind] ?? ARM.paws;
     for (const side of [-1, 1]) {
-      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.12], [0, 0, side * -0.22]);
+      const shoulder = addJoint(side < 0 ? "armL" : "armR", ctx.procedural, [side * armSpec.out, sil.chestY + 0.02, 0.2], [0, 0, side * -0.06]);
       joint(shoulder).side = side;
-      const arm = furMesh(new CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
-      shoulder.add(arm);
-      const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 0.95), 1.1, armSpec.tipColor);
-      tip.position.set(0, -armSpec.len - armSpec.tip * 0.45, 0.01);
-      shoulder.add(tip);
+      const bend = side * 0.02;
+      const upperLen = armSpec.len * 0.58;
+      const upper = furMesh(new CapsuleGeometry(armSpec.r0, upperLen, 10, 20).translate(0, -upperLen / 2, 0), 1.1);
+      shoulder.add(upper);
+      const elbow = new Group();
+      elbow.position.set(bend, -upperLen, 0.015);
+      elbow.rotation.x = -0.4;
+      shoulder.add(elbow);
+      const foreLen = armSpec.len * 0.5;
+      elbow.add(furMesh(new CapsuleGeometry(armSpec.r1, foreLen, 10, 20).translate(0, -foreLen / 2, 0), 1.1));
+      const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 1.05), 1.1, armSpec.tipColor);
+      tip.position.set(0, -foreLen - armSpec.tip * 0.35, 0.015);
+      elbow.add(tip);
+    }
+    const tuft = (x, fieldY, len2, rad, onHead) => {
+      const s = surface(ctx, x, fieldY);
+      const dir = new Vector3(s.n.x, s.n.y, s.n.z);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+      dir.normalize();
+      const g = furMesh(createTaperedTubeGeometry([[0, 0, 0], [0.01, len2 * 0.55, 0.012], [0.02, len2, 0.03]], rad, 0.42), 1.2);
+      g.position.set(s.p.x, s.p.y - (onHead ? Y(sil.headY) : 0), s.p.z);
+      g.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), dir);
+      g.rotateX(-0.55);
+      (onHead ? head : ctx.procedural).add(g);
+    };
+    for (const fx of [-0.62, -0.32, 0, 0.32, 0.62]) {
+      const x = fx * hrx;
+      const y = sil.headY + hry * Math.sqrt(Math.max(0, 1 - fx * fx)) - 0.02;
+      tuft(x, y, 0.045, 0.08, true);
     }
     for (const side of [-1, 1]) {
-      const cheek = surface(ctx, side * sil.cheekX * 1.02, sil.cheekY + 0.01);
+      for (const yy of [sil.chestY - 0.12, sil.bellyY, sil.bellyY + 0.16]) tuft(side * sil.bellyR * 0.98, yy, 0.065, 0.06, false);
+    }
+    for (const side of [-1, 1]) {
+      const cheek = surface(ctx, side * sil.cheekX * 0.82, sil.cheekY - 0.05);
       const patch = new Mesh(
-        ball(0.082, 0.056, 0.012, 24, 14),
-        new MeshPhysicalMaterial({ color: new Color("#e8836f"), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false })
+        ball(0.07, 0.045, 0.012, 24, 14),
+        new MeshPhysicalMaterial({ color: new Color("#e8836f"), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.5, depthWrite: false })
       );
-      patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.055);
+      patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.03);
       patch.renderOrder = 3;
       ctx.procedural.add(patch);
     }
@@ -55595,7 +55649,7 @@ attribute vec3 tubeVert;
   }
   var CY, Y, joint, done7;
   var init_fluffies_parts2 = __esm({
-    "src/avatars/fluffies/three/fluffies.parts.ts"() {
+    "../../src/avatars/fluffies/three/fluffies.parts.ts"() {
       "use strict";
       init_three_module();
       init_RoundedBoxGeometry();
@@ -55612,7 +55666,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/three/fluffies.rig.ts
+  // ../../src/avatars/fluffies/three/fluffies.rig.ts
   function registerFluffiesRig() {
     registerRigProfile(FLUFFIES_FAMILY, {
       atoms: ["sdfBody", "shellFur", "reliefEyes", "fluffies:parts", "reliefMouth", "accessories", "atoms", "effects", "jelly"],
@@ -55665,7 +55719,7 @@ attribute vec3 tubeVert;
   }
   var ARM_LAYOUTS;
   var init_fluffies_rig = __esm({
-    "src/avatars/fluffies/three/fluffies.rig.ts"() {
+    "../../src/avatars/fluffies/three/fluffies.rig.ts"() {
       "use strict";
       init_three_module();
       init_anchors();
@@ -55683,9 +55737,9 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/index.ts
+  // ../../src/avatars/fluffies/index.ts
   var init_fluffies = __esm({
-    "src/avatars/fluffies/index.ts"() {
+    "../../src/avatars/fluffies/index.ts"() {
       "use strict";
       init_fluffies_family();
       init_fluffies_parts();
@@ -55698,7 +55752,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/three/index.ts
+  // ../../src/avatars/fluffies/three/index.ts
   var three_exports = {};
   __export(three_exports, {
     CHUBBY_EGG: () => CHUBBY_EGG,
@@ -55740,7 +55794,7 @@ attribute vec3 tubeVert;
     speciesDefinition: () => speciesDefinition
   });
   var init_three = __esm({
-    "src/avatars/fluffies/three/index.ts"() {
+    "../../src/avatars/fluffies/three/index.ts"() {
       "use strict";
       init_fluffies_bodies();
       init_fluffies_parts2();
@@ -55757,7 +55811,7 @@ attribute vec3 tubeVert;
     }
   });
 
-  // src/avatars/fluffies/fluffies.catalog.ts
+  // ../../src/avatars/fluffies/fluffies.catalog.ts
   function registerFluffiesCatalog() {
     if (done8) return;
     done8 = true;
@@ -55781,7 +55835,7 @@ attribute vec3 tubeVert;
   }
   var installFluffiesThree, done8;
   var init_fluffies_catalog = __esm({
-    "src/avatars/fluffies/fluffies.catalog.ts"() {
+    "../../src/avatars/fluffies/fluffies.catalog.ts"() {
       "use strict";
       init_catalog();
       init_fluffies_atoms();
@@ -55793,14 +55847,14 @@ attribute vec3 tubeVert;
     }
   });
 
-  // tools/fluffies-render/entry.ts
+  // entry.ts
   init_three_module();
 
-  // src/adapters/three/stage/Stage.ts
+  // ../../src/adapters/three/stage/Stage.ts
   init_hypot();
   init_three_module();
 
-  // node_modules/three/examples/jsm/controls/OrbitControls.js
+  // ../../node_modules/three/examples/jsm/controls/OrbitControls.js
   init_three_module();
   var _changeEvent = { type: "change" };
   var _startEvent = { type: "start" };
@@ -56717,7 +56771,7 @@ attribute vec3 tubeVert;
     }
   }
 
-  // src/core/engine/EngineTicker.ts
+  // ../../src/core/engine/EngineTicker.ts
   var EngineTicker = class _EngineTicker {
     static instance;
     callbacks = /* @__PURE__ */ new Set();
@@ -56794,19 +56848,19 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/adapters/three/rig/applyState.ts
+  // ../../src/adapters/three/rig/applyState.ts
   init_three_module();
 
-  // src/core/animation/state-machine/AvatarStateMachine.ts
+  // ../../src/core/animation/state-machine/AvatarStateMachine.ts
   init_behaviors();
 
-  // src/core/animation/pose.ts
+  // ../../src/core/animation/pose.ts
   init_hypot();
 
-  // src/core/atom/atomLayer.ts
+  // ../../src/core/atom/atomLayer.ts
   init_Interpolation();
 
-  // src/core/atom/atom.ts
+  // ../../src/core/atom/atom.ts
   init_ScopedRegistry();
   var ATOM_TRANSITION = 0.2;
   var registry2 = new ScopedRegistry();
@@ -56817,7 +56871,7 @@ attribute vec3 tubeVert;
     return registry2.values(family);
   }
 
-  // src/core/atom/atomLayer.ts
+  // ../../src/core/atom/atomLayer.ts
   var AtomWrite = class {
     id = "";
     weight = 0;
@@ -56970,7 +57024,7 @@ attribute vec3 tubeVert;
     if (state.weight === 0) state.approach = 0;
   }
 
-  // src/core/atom/limbLayer.ts
+  // ../../src/core/atom/limbLayer.ts
   init_Interpolation();
   var AvatarLimbWrite = class {
     limb = -1;
@@ -57045,7 +57099,7 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/event/message.ts
+  // ../../src/core/event/message.ts
   init_Interpolation();
   var AVATAR_MESSAGE_TRANSITION = 0.2;
   var AVATAR_MESSAGE_ANCHOR = "head";
@@ -57109,7 +57163,7 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/animation/pose.ts
+  // ../../src/core/animation/pose.ts
   var POSE_Y = 0;
   var POSE_SX = 1;
   var POSE_SY = 2;
@@ -57404,10 +57458,10 @@ attribute vec3 tubeVert;
     else t.rotation.set(Math.atan2(m32, m22), ey, 0);
   }
 
-  // src/core/animation/state-machine/AvatarStateMachine.ts
+  // ../../src/core/animation/state-machine/AvatarStateMachine.ts
   init_channel();
 
-  // src/core/resolve/resolver.ts
+  // ../../src/core/resolve/resolver.ts
   var hasExpression = (s) => !!(s.pose || s.sway || s.eyes || s.mouth || s.limbs || s.gaze !== void 0 || s.blinkRate !== void 0 || s.atoms || s.params || s.tint);
   var AvatarResolver = class {
     /** Limb tone / gaze / blink multipliers from the channels this frame. */
@@ -57589,10 +57643,10 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/animation/state-machine/AvatarStateMachine.ts
+  // ../../src/core/animation/state-machine/AvatarStateMachine.ts
   init_presets();
 
-  // src/core/event/effects.ts
+  // ../../src/core/event/effects.ts
   var AVATAR_EFFECT_QUEUE_MAX = 8;
   var AvatarEffectQueue = class {
     items = [];
@@ -57617,7 +57671,7 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/animation/state-machine/AvatarStateMachine.ts
+  // ../../src/core/animation/state-machine/AvatarStateMachine.ts
   var AVATAR_POSE_BEHAVIOR = "pose";
   var AVATAR_REST_BLEND = 0.35;
   var AVATAR_BEHAVIOR_BLEND = 0.15;
@@ -58033,10 +58087,10 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/engine/AvatarRuntime.ts
+  // ../../src/core/engine/AvatarRuntime.ts
   init_gaze();
 
-  // src/core/math/random.ts
+  // ../../src/core/math/random.ts
   function createAvatarRng(seed) {
     let a = seed >>> 0;
     return () => {
@@ -58048,7 +58102,7 @@ attribute vec3 tubeVert;
     };
   }
 
-  // src/core/animation/timeline.ts
+  // ../../src/core/animation/timeline.ts
   var BLINK_CLOSE = 0.06;
   var BLINK_LENGTH = 0.14;
   var AVATAR_TIMELINE_STEP = 1 / 60;
@@ -58170,7 +58224,7 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/preset/PresetLayer.ts
+  // ../../src/core/preset/PresetLayer.ts
   init_presets();
   var TAU = Math.PI * 2;
   var DEFAULT_ENTER = 0.3;
@@ -58438,10 +58492,10 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/core/engine/AvatarRuntime.ts
+  // ../../src/core/engine/AvatarRuntime.ts
   init_presets();
 
-  // src/core/plugins/plugin.ts
+  // ../../src/core/plugins/plugin.ts
   function attachPlugin(host, family, supported, plugin) {
     if (!supported?.includes(plugin.id)) throw new Error(`[plugin] family '${family ?? "*"}' does not support plugin '${plugin.id}'`);
     host.install(plugin.id, plugin.content(family));
@@ -58460,7 +58514,7 @@ attribute vec3 tubeVert;
     return Object.assign(plugin.api(controls) ?? {}, controls);
   }
 
-  // src/core/engine/AvatarRuntime.ts
+  // ../../src/core/engine/AvatarRuntime.ts
   init_catalog();
   var PRESET_RUNTIME_DEFAULTS = {
     "pose.bob": 0,
@@ -58892,25 +58946,25 @@ attribute vec3 tubeVert;
     }
   };
 
-  // src/adapters/three/rig/assembleRig.ts
+  // ../../src/adapters/three/rig/assembleRig.ts
   init_three_module();
   init_resolveAvatar();
   init_defineAvatar();
   init_atomDrawers();
   init_anchors();
 
-  // src/adapters/three/rig/parts/index.ts
+  // ../../src/adapters/three/rig/parts/index.ts
   init_three_module();
   init_atomDrawers();
   init_bodyGrid2();
   init_body();
 
-  // src/adapters/three/rig/parts/furShells.ts
+  // ../../src/adapters/three/rig/parts/furShells.ts
   init_three_module();
   init_fur_schema();
   init_furEyeMask();
 
-  // src/adapters/three/materials/patterns.ts
+  // ../../src/adapters/three/materials/patterns.ts
   init_three_module();
   init_options();
   function createStrandTexture(size2 = 256, repeat = [36, 22]) {
@@ -58978,7 +59032,7 @@ attribute vec3 tubeVert;
     };
   }
 
-  // src/adapters/three/rig/parts/furShells.ts
+  // ../../src/adapters/three/rig/parts/furShells.ts
   init_mouthMask();
   init_shellStack();
   var MAX_FUR_REGIONS = 4;
@@ -59273,12 +59327,12 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     b.uBumpBScale.value.copy(a.uBumpBScale.value);
   }
 
-  // src/adapters/three/rig/parts/index.ts
+  // ../../src/adapters/three/rig/parts/index.ts
   init_furTweens();
   init_furEyeMask();
   init_fur_schema();
 
-  // src/adapters/three/rig/parts/reliefEyes.ts
+  // ../../src/adapters/three/rig/parts/reliefEyes.ts
   init_three_module();
   init_eyes();
   init_eyes();
@@ -59559,6 +59613,9 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     gradientOn = false;
     gradCenter = new Color(1, 1, 1);
     gradEdge = new Color(0, 0, 0);
+    gradTop = new Color(0, 0, 0);
+    gradTopOn = false;
+    gradTopFrom = 0.25;
     pupColInit = false;
     tmp = new Vector3();
     tmpN = new Vector3();
@@ -59792,6 +59849,9 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       if (g) {
         this.gradCenter.set(g.center);
         this.gradEdge.set(g.edge);
+        this.gradTopOn = !!g.top;
+        if (g.top) this.gradTop.set(g.top);
+        if (g.topFrom !== void 0) this.gradTopFrom = g.topFrom;
       }
     }
     /** Iris gradient as vertex colours: lighter at the centre, darker into the rim. */
@@ -59806,12 +59866,24 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
       const a = col.array;
       const c = this.gradCenter;
       const e = this.gradEdge;
+      const tp = this.gradTopOn ? this.gradTop : null;
+      const from = this.gradTopFrom;
       for (let i = 0; i < n; i++) {
         const rho = Math.min(1, Math.hypot(xy[i * 2], xy[i * 2 + 1]));
         const k = Math.pow(1 - rho, 0.65);
-        a[i * 3] = e.r + (c.r - e.r) * k;
-        a[i * 3 + 1] = e.g + (c.g - e.g) * k;
-        a[i * 3 + 2] = e.b + (c.b - e.b) * k;
+        let r = e.r + (c.r - e.r) * k;
+        let gr = e.g + (c.g - e.g) * k;
+        let b = e.b + (c.b - e.b) * k;
+        if (tp) {
+          const t02 = Math.max(0, Math.min(1, (xy[i * 2 + 1] - from) / (1 - from || 1e-6)));
+          const w = t02 * t02 * (3 - 2 * t02);
+          r += (tp.r - r) * w;
+          gr += (tp.g - gr) * w;
+          b += (tp.b - b) * w;
+        }
+        a[i * 3] = r;
+        a[i * 3 + 1] = gr;
+        a[i * 3 + 2] = b;
       }
       col.needsUpdate = true;
     }
@@ -59910,7 +59982,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
   };
   installDefaultEyeShapes();
 
-  // src/adapters/three/rig/parts/accessories.ts
+  // ../../src/adapters/three/rig/parts/accessories.ts
   init_three_module();
   var builders = /* @__PURE__ */ new Map();
   function buildAccessory(accessory, ctx) {
@@ -59946,10 +60018,10 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     };
   }
 
-  // src/adapters/three/rig/parts/jelly.ts
+  // ../../src/adapters/three/rig/parts/jelly.ts
   init_three_module();
 
-  // src/core/math/SoftBody.ts
+  // ../../src/core/math/SoftBody.ts
   init_hypot();
   init_resolveAvatar();
   init_Spring();
@@ -60069,7 +60141,7 @@ ${BUMP_PARS.replace(/uniform sampler2D bumpMap;\s*/, "").replace(/uniform float 
     }
   };
 
-  // src/adapters/three/rig/parts/jelly.ts
+  // ../../src/adapters/three/rig/parts/jelly.ts
   function createJellyUniforms() {
     return {
       uJBase: { value: new Vector3() },
@@ -60153,7 +60225,7 @@ vec3 jellyW(vec3 w) {
     }
   };
 
-  // src/adapters/three/rig/parts/surfaceSamplers.ts
+  // ../../src/adapters/three/rig/parts/surfaceSamplers.ts
   init_three_module();
   function createBodySurfaceSamplers(local) {
     const ray = new Raycaster();
@@ -60182,13 +60254,13 @@ vec3 jellyW(vec3 w) {
     return { surfaceAt, surfaceRadial };
   }
 
-  // src/adapters/three/rig/parts/index.ts
+  // ../../src/adapters/three/rig/parts/index.ts
   init_mouthMask();
   init_sdfBody();
   init_shellFur();
   init_tentacles();
 
-  // src/adapters/three/rig/parts/reliefMouth.ts
+  // ../../src/adapters/three/rig/parts/reliefMouth.ts
   init_three_module();
   init_mouth();
   init_Spring();
@@ -60292,10 +60364,10 @@ vec3 jellyW(vec3 w) {
     }
   });
 
-  // src/adapters/three/rig/parts/reliefHairband.ts
+  // ../../src/adapters/three/rig/parts/reliefHairband.ts
   init_three_module();
 
-  // src/core/face/hairband.ts
+  // ../../src/core/face/hairband.ts
   init_features();
   init_controls();
   init_diffAvatar();
@@ -60382,7 +60454,7 @@ vec3 jellyW(vec3 w) {
     { order: AVATAR_CONTROL_ORDER.face + 2 }
   );
 
-  // src/adapters/three/rig/parts/reliefHairband.ts
+  // ../../src/adapters/three/rig/parts/reliefHairband.ts
   init_atomDrawers();
   registerAtomDrawer({
     kind: "reliefHairband",
@@ -60428,7 +60500,7 @@ vec3 jellyW(vec3 w) {
     }
   });
 
-  // src/adapters/three/rig/parts/atoms.ts
+  // ../../src/adapters/three/rig/parts/atoms.ts
   init_three_module();
   init_atomDrawers();
   init_anchors();
@@ -60541,12 +60613,12 @@ vec3 jellyW(vec3 w) {
     }
   });
 
-  // src/adapters/three/rig/parts/effects.ts
+  // ../../src/adapters/three/rig/parts/effects.ts
   init_three_module();
   init_atomDrawers();
   init_anchors();
 
-  // src/core/event/particles.ts
+  // ../../src/core/event/particles.ts
   var ParticleBurst = class {
     capacity;
     /** Alive particles: `[0, count)`. */
@@ -60658,7 +60730,7 @@ vec3 jellyW(vec3 w) {
     }
   };
 
-  // src/adapters/three/rig/parts/effects.ts
+  // ../../src/adapters/three/rig/parts/effects.ts
   init_color();
   var SPARKLE_CAPACITY = 96;
   var RIPPLE_POOL = 4;
@@ -60821,7 +60893,7 @@ vec3 jellyW(vec3 w) {
     }
   });
 
-  // src/adapters/three/rig/parts/index.ts
+  // ../../src/adapters/three/rig/parts/index.ts
   var accFur = (d) => d.fur === false ? false : { ...d.fur, regions: [] };
   registerAtomDrawer({
     kind: "body",
@@ -60892,7 +60964,7 @@ vec3 jellyW(vec3 w) {
     }
   });
 
-  // src/adapters/three/rig/assembleRig.ts
+  // ../../src/adapters/three/rig/assembleRig.ts
   init_atomDrawers();
   function assembleRig(input) {
     const def = isResolvedAvatar(input) ? input : defineAvatar(input);
@@ -61010,13 +61082,13 @@ vec3 jellyW(vec3 w) {
     return rig;
   }
 
-  // src/adapters/three/rig/gltf.ts
+  // ../../src/adapters/three/rig/gltf.ts
   init_three_module();
 
-  // node_modules/three/examples/jsm/loaders/GLTFLoader.js
+  // ../../node_modules/three/examples/jsm/loaders/GLTFLoader.js
   init_three_module();
 
-  // node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+  // ../../node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
   init_three_module();
   function toTrianglesDrawMode(geometry, drawMode) {
     if (drawMode === TrianglesDrawMode) {
@@ -61072,7 +61144,7 @@ vec3 jellyW(vec3 w) {
     }
   }
 
-  // node_modules/three/examples/jsm/utils/SkeletonUtils.js
+  // ../../node_modules/three/examples/jsm/utils/SkeletonUtils.js
   function clone(source) {
     const sourceLookup = /* @__PURE__ */ new Map();
     const cloneLookup = /* @__PURE__ */ new Map();
@@ -61102,7 +61174,7 @@ vec3 jellyW(vec3 w) {
     }
   }
 
-  // node_modules/three/examples/jsm/loaders/GLTFLoader.js
+  // ../../node_modules/three/examples/jsm/loaders/GLTFLoader.js
   var GLTFLoader = class extends Loader {
     /**
      * Constructs a new glTF loader.
@@ -63675,7 +63747,7 @@ vec3 jellyW(vec3 w) {
     });
   }
 
-  // src/adapters/three/rig/gltf.ts
+  // ../../src/adapters/three/rig/gltf.ts
   function bindGltfToAvatar(gltf, rig, machine, options2) {
     const model = gltf.scene;
     if (options2.position) model.position.set(...options2.position);
@@ -63737,12 +63809,12 @@ vec3 jellyW(vec3 w) {
     return loader.current.loadAsync(url);
   }
 
-  // src/adapters/three/rig/applyState.ts
+  // ../../src/adapters/three/rig/applyState.ts
   init_resolveAvatar();
   init_defineAvatar();
   init_tint();
 
-  // src/core/math/Motion.ts
+  // ../../src/core/math/Motion.ts
   init_Interpolation();
   var Tween = class {
     t = 0;
@@ -63768,7 +63840,7 @@ vec3 jellyW(vec3 w) {
   var easeOutBack = (k, s = 1.70158) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
   var easeOutSoftBack = (k) => easeOutBack(k, 1.15);
 
-  // src/adapters/three/rig/applyState.ts
+  // ../../src/adapters/three/rig/applyState.ts
   init_Spring();
   init_color();
   init_furTweens();
@@ -63780,7 +63852,7 @@ vec3 jellyW(vec3 w) {
   init_presets();
   init_anchors();
 
-  // src/core/color/valence.ts
+  // ../../src/core/color/valence.ts
   var DEFAULT_VALENCE_PALETTE = {
     warm: [1, 0.66, 0.42],
     warmAmount: 0.2,
@@ -63864,7 +63936,7 @@ vec3 jellyW(vec3 w) {
     return Number.isFinite(v) ? Math.min(1, Math.abs(v)) * p.glowAmount : 0;
   }
 
-  // src/adapters/three/rig/applyState.ts
+  // ../../src/adapters/three/rig/applyState.ts
   init_channel();
   registerPresetRebuildPaths(null, ["body.shape", "body.params", "furPattern", "furStrands", "fur.shells", "fur.knit", "fur.pattern", "fur.patternRepeat", "fur.strandRepeat", "fur.regions", "eyes.shape", "accessories", "model", "rig"]);
   var PRESET_FUR = {
@@ -64625,13 +64697,13 @@ vec3 jellyW(vec3 w) {
   var TMP_RGB = { r: 0, g: 0, b: 0 };
   var WHITE2 = new Color(16777215);
 
-  // src/core/renderers/IRenderer.ts
+  // ../../src/core/renderers/IRenderer.ts
   var rendererFactories = /* @__PURE__ */ new Map();
   function registerRendererFactory(type, factory) {
     rendererFactories.set(type, factory);
   }
 
-  // src/adapters/three/stage/lighting.ts
+  // ../../src/adapters/three/stage/lighting.ts
   init_three_module();
   var studioLighting = (scene, renderer) => {
     scene.add(new HemisphereLight(16777215, 3355443, 1));
@@ -64665,10 +64737,10 @@ vec3 jellyW(vec3 w) {
     return presets3.get(name);
   }
 
-  // src/adapters/three/stage/Stage.ts
+  // ../../src/adapters/three/stage/Stage.ts
   init_Spring();
 
-  // src/adapters/three/stage/snapshot.ts
+  // ../../src/adapters/three/stage/snapshot.ts
   var SNAPSHOT_DEFAULT_SCALE = 2;
   var SNAPSHOT_DEFAULT_MAX_SIZE = 4096;
   var SNAPSHOT_DEFAULT_MAX_PIXELS = 4096 * 4096;
@@ -64712,7 +64784,7 @@ vec3 jellyW(vec3 w) {
     return out;
   }
 
-  // src/adapters/three/stage/Stage.ts
+  // ../../src/adapters/three/stage/Stage.ts
   var CAM_SPRING = { stiffness: 90, damping: 1 };
   var TMP_SPHERE = new Sphere();
   var TMP_V = new Vector3();
@@ -65202,7 +65274,7 @@ vec3 jellyW(vec3 w) {
   }
   registerRendererFactory("webgl", () => new AvatarStage({ autoTick: false }));
 
-  // src/core/engine/AvatarHandle.ts
+  // ../../src/core/engine/AvatarHandle.ts
   function avatarHandleFromRuntime(rt, renderer = "three", extras = {}) {
     return {
       ...extras.snapshot ? { snapshot: extras.snapshot } : null,
@@ -65255,10 +65327,10 @@ vec3 jellyW(vec3 w) {
     };
   }
 
-  // tools/fluffies-render/entry.ts
+  // entry.ts
   init_catalog();
 
-  // src/avatars/fluffies/fluffies.fur.ts
+  // ../../src/avatars/fluffies/fluffies.fur.ts
   init_fur_schema();
   init_plush_schema();
   init_fluffies_family();
@@ -65304,12 +65376,12 @@ vec3 jellyW(vec3 w) {
   }
   installFluffiesFur();
 
-  // src/avatars/fluffies/fluffies.defaults.ts
+  // ../../src/avatars/fluffies/fluffies.defaults.ts
   init_familyDefaults();
   init_mouth();
   init_eyes();
 
-  // src/core/face/facePresets.ts
+  // ../../src/core/face/facePresets.ts
   init_presets();
   init_eyes();
   init_mouth();
@@ -65358,12 +65430,12 @@ vec3 jellyW(vec3 w) {
     }
   }
 
-  // src/avatars/fluffies/fluffies.defaults.ts
+  // ../../src/avatars/fluffies/fluffies.defaults.ts
   init_fluffies_family();
   var FLUFFIES_EYES = {
     shape: "sphere",
     spacing: 0.64,
-    size: 0.19,
+    size: 0.18,
     height: 0,
     depth: 0.45,
     lid: 0,
@@ -65372,9 +65444,9 @@ vec3 jellyW(vec3 w) {
     outlineWidth: 0.04,
     pupil: true,
     pupilStyle: "fill",
-    pupilSize: 0.95,
+    pupilSize: 0.62,
     pupilColor: "#14100c",
-    irisGradient: { center: "#e6ac44", edge: "#7d4c12" },
+    irisGradient: { center: "#c9902f", edge: "#5a3410", top: "#2b1a06", topFrom: 0.2 },
     tint: false
   };
   var FLUFFIES_JELLY = { stiffness: 118, damping: 0.2, amount: 0.95, idle: 0.34, poke: 1.05 };
@@ -65395,7 +65467,7 @@ vec3 jellyW(vec3 w) {
   }
   installFluffiesDefaults();
 
-  // src/avatars/fluffies/install.ts
+  // ../../src/avatars/fluffies/install.ts
   init_fluffies_channels();
   init_fluffies_behaviors();
   init_fluffies_catalog();
@@ -65406,7 +65478,7 @@ vec3 jellyW(vec3 w) {
   installFluffiesBehaviors();
   registerFluffiesCatalog();
 
-  // tools/fluffies-render/entry.ts
+  // entry.ts
   init_three();
   var fail = (where, e) => {
     const msg = e instanceof Error ? `${e.name}: ${e.message}` : String(e);

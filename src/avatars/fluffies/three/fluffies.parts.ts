@@ -226,7 +226,7 @@ function buildParts(ctx: RigBuildContext): void {
   // a short plush arm from the shoulder with a lighter paw tip, on its own pivot
   const armKind = parts.arms;
   const ARM = {
-    paws: { len: 0.18, r0: 0.13, r1: 0.12, tip: 0.13, out: 0.42, tipColor: pal.belly },
+    paws: { len: 0.34, r0: 0.16, r1: 0.13, tip: 0.15, out: 0.54, tipColor: pal.belly },
     forelegs: { len: 0.34, r0: 0.155, r1: 0.125, tip: 0.13, out: 0.6, tipColor: pal.accent2 },
     flippers: { len: 0.3, r0: 0.16, r1: 0.09, tip: 0.1, out: 0.56, tipColor: pal.fur },
     wings: { len: 0.36, r0: 0.12, r1: 0.07, tip: 0.08, out: 0.54, tipColor: pal.accent2 },
@@ -234,25 +234,57 @@ function buildParts(ctx: RigBuildContext): void {
   const armSpec = ARM[armKind as keyof typeof ARM] ?? ARM.paws;
 
   for (const side of [-1, 1] as const) {
-    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.04, 0.12], [0, 0, side * -0.22]);
+    const shoulder = addJoint(side < 0 ? 'armL' : 'armR', ctx.procedural, [side * armSpec.out, sil.chestY + 0.02, 0.2], [0, 0, side * -0.06]);
     joint(shoulder).side = side;
-    // a rounded plush arm (a capsule, not a blade): thick at the shoulder, round at the paw
-    const arm = furMesh(new THREE.CapsuleGeometry(armSpec.r0, armSpec.len, 12, 24).translate(0, -armSpec.len / 2, 0), 1.1);
-    shoulder.add(arm);
-    const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 0.95), 1.1, armSpec.tipColor);
-    tip.position.set(0, -armSpec.len - armSpec.tip * 0.45, 0.01);
-    shoulder.add(tip);
+    // a plush arm that hangs with a bend: thick at the shoulder, tapering to a rounded paw
+    // two capsule segments with a bend at the elbow: a hanging arm with a paw
+    const bend = side * 0.02;
+    const upperLen = armSpec.len * 0.58;
+    const upper = furMesh(new THREE.CapsuleGeometry(armSpec.r0, upperLen, 10, 20).translate(0, -upperLen / 2, 0), 1.1);
+    shoulder.add(upper);
+    const elbow = new THREE.Group();
+    elbow.position.set(bend, -upperLen, 0.015);
+    elbow.rotation.x = -0.4;
+    shoulder.add(elbow);
+    const foreLen = armSpec.len * 0.5;
+    elbow.add(furMesh(new THREE.CapsuleGeometry(armSpec.r1, foreLen, 10, 20).translate(0, -foreLen / 2, 0), 1.1));
+    const tip = furMesh(ball(armSpec.tip, armSpec.tip * 0.95, armSpec.tip * 1.05), 1.1, armSpec.tipColor);
+    tip.position.set(0, -foreLen - armSpec.tip * 0.35, 0.015);
+    elbow.add(tip);
+  }
+
+  // ---------------------------------------------------------------- tufts
+  // clumps of pile that break the silhouette: the reference's plush is ragged at
+  // the crown, the cheeks and the belly edge, not a smooth egg
+  const tuft = (x: number, fieldY: number, len: number, rad: number, onHead: boolean) => {
+    const s = surface(ctx, x, fieldY);
+    const dir = new THREE.Vector3(s.n.x, s.n.y, s.n.z);
+    if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1);
+    dir.normalize();
+    const g = furMesh(createTaperedTubeGeometry([[0, 0, 0], [0.01, len * 0.55, 0.012], [0.02, len, 0.03]], rad, 0.42), 1.2);
+    g.position.set(s.p.x, s.p.y - (onHead ? Y(sil.headY) : 0), s.p.z);
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    g.rotateX(-0.55);
+    (onHead ? head : ctx.procedural).add(g);
+  };
+  for (const fx of [-0.62, -0.32, 0, 0.32, 0.62]) {
+    const x = fx * hrx;
+    const y = sil.headY + hry * Math.sqrt(Math.max(0, 1 - fx * fx)) - 0.02;
+    tuft(x, y, 0.045, 0.08, true);
+  }
+  for (const side of [-1, 1] as const) {
+    for (const yy of [sil.chestY - 0.12, sil.bellyY, sil.bellyY + 0.16]) tuft(side * sil.bellyR * 0.98, yy, 0.065, 0.06, false);
   }
 
   // ---------------------------------------------------------------- blush
   // two soft rosy patches under the outer corner of each eye (airbrushed on the pile)
   for (const side of [-1, 1] as const) {
-    const cheek = surface(ctx, side * sil.cheekX * 1.02, sil.cheekY + 0.01);
+    const cheek = surface(ctx, side * sil.cheekX * 0.82, sil.cheekY - 0.05);
     const patch = new THREE.Mesh(
-      ball(0.082, 0.056, 0.012, 24, 14),
-      new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#e8836f'), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.6, depthWrite: false }),
+      ball(0.07, 0.045, 0.012, 24, 14),
+      new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#e8836f'), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.5, depthWrite: false }),
     );
-    patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.055);
+    patch.position.set(cheek.p.x, cheek.p.y, cheek.p.z + 0.03);
     patch.renderOrder = 3;
     ctx.procedural.add(patch);
   }
